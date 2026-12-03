@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>定制演示小样 — 欧美定制水晶礼品外贸 AI 询盘解析与自动报价工作台</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; background: #090d16; color: #f1f5f9; line-height: 1.6; }
+    .top-bar { background: linear-gradient(90deg, #1d4ed8, #059669); padding: 11px 22px; font-size: 13px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 36px 20px; }
+    h1 { font-size: 28px; margin-bottom: 8px; }
+    .sub { color: #94a3b8; font-size: 14.5px; margin-bottom: 24px; }
+    .grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 20px; }
+    .card { background: #111827; border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 22px; }
+    .card h3 { font-size: 15px; margin-bottom: 12px; color: #60a5fa; display: flex; justify-content: space-between; }
+    textarea { width: 100%; height: 155px; background: #0b101b; border: 1px solid rgba(255,255,255,0.14); color: #e2e8f0; border-radius: 10px; padding: 12px; font-size: 13px; line-height: 1.5; }
+    button { margin-top: 12px; width: 100%; padding: 12px; border-radius: 10px; border: 0; background: linear-gradient(135deg, #2563eb, #10b981); color: #fff; font-weight: 800; font-size: 14px; cursor: pointer; }
+    .kv { display: grid; grid-template-columns: 125px 1fr; gap: 8px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.07); font-size: 13px; }
+    .kv span:first-child { color: #94a3b8; }
+    .quote-box { margin-top: 14px; background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.35); border-radius: 10px; padding: 14px; }
+    @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <span>⚡ <strong>Meloza Studio 专属业务流原型小样</strong> — 面向「欧美定制水晶礼品出口企业」AI 数字化工作流演示</span>
+    <a href="https://studio.meloza.app/?lang=zh" style="color:#fff;font-weight:800;text-decoration:underline;">返回工作室主页 ↗</a>
+  </div>
+  <div class="wrap">
+    <h1>欧美定制水晶礼品 · 外贸 RFQ 邮件自动拆单 & 阶梯核价 AI 工作流</h1>
+    <p class="sub">解决痛点：欧美客户询盘夹杂尺寸/K9水晶材质/3D内雕图纸/礼盒定制/FOB交期，人工核价回信耗时长、跨时区漏单。点击下方按钮体验自动化提取与草拟回复闭环：</p>
+    <div class="grid">
+      <div class="card">
+        <h3><span>① 原始欧美客户询盘输入（Email / WhatsApp / 阿里国际站）</span></h3>
+        <textarea id="rfqInput">Hi team, we need 350 pcs of custom 3D laser-engraved K9 optic crystal award trophies (80x80x180mm) with individual winner names etched on black crystal base + satin-lined magnetic gift boxes. Ship DDP to Chicago, USA before Jan 25. Please send unit price & artwork proof lead time.</textarea>
+        <button onclick="runParse()">⚡ 一键执行 AI 结构化拆单 + 自动核价 + 生成英文回盘</button>
+      </div>
+      <div class="card" id="resultCard">
+        <h3><span>② AI 工作流自动输出（可直连飞书多维表格 / ERP / 企业邮箱）</span><span style="color:#34d399;" id="statusTag">已就绪</span></h3>
+        <div class="kv"><span>产品材质/规格</span><strong id="fSpec">K9 光学水晶奖杯 · 80×80×180mm + 黑晶底座</strong></div>
+        <div class="kv"><span>定制工艺识别</span><strong id="fCraft">3D 激光内雕 + 逐件可变获奖人名刻字（350个独立SKU名）</strong></div>
+        <div class="kv"><span>包装与贸易条款</span><strong id="fShip">绸布磁吸礼盒 · DDP Chicago, USA（目标交期 1月25日前）</strong></div>
+        <div class="kv"><span>系统自动阶梯算价</span><strong style="color:#34d399;" id="fPrice">$14.80 / pc (MOQ 300+) · 含可变刻字附加费 $0.90/pc + 空派DDP预估</strong></div>
+        <div class="quote-box">
+          <div style="font-size:12px;color:#34d399;font-weight:800;margin-bottom:4px;">自动生成高转化英文回盘草稿（待业务员一键确认发送）：</div>
+          <div style="font-size:12.5px;color:#e2e8f0;" id="fReply">"Hi! Thanks for your Chicago award project inquiry. For 350 pcs K9 80x80x180mm 3D laser crystal awards w/ individual name personalization + satin gift box, DDP Chicago is $15.70/pc all-in. Free 3D CAD render proof ready in 4 hours..."</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    function runParse() {
+      const tag = document.getElementById('statusTag');
+      tag.textContent = '✓ 已在 0.4s 内完成拆单与 ERP 飞书同步';
+      document.getElementById('resultCard').style.borderColor = '#10b981';
+    }
+  </script>
+  <script data-meloza-analytics="studio">(function(){try{if(location.protocol!=='https:'||navigator.webdriver||/bot|crawl|spider|slurp|headless|lighthouse|pagespeed|gtmetrix|pingdom|curl|wget|python/i.test(navigator.userAgent||''))return;var s='studio',d=new Date(Date.now()+288e5).toISOString().slice(0,10).replace(/-/g,'_'),b='https://abacus.jasoncameron.dev/hit/meloza_analytics_9f4c2e8a/';fetch(b+'pv_'+s+'_'+d,{mode:'cors',keepalive:true}).catch(function(){});fetch(b+'tot_'+s,{mode:'cors',keepalive:true}).catch(function(){});var k='_mz_uv_'+s+'_'+d;if(!localStorage.getItem(k)){localStorage.setItem(k,'1');fetch(b+'uv_'+s+'_'+d,{mode:'cors',keepalive:true}).catch(function(){});}}catch(e){}})();</script>
+</body>
+</html>
