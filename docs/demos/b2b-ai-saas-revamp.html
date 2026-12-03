@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Redesign Sample — CloudPulse B2B SaaS Conversion Page</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; background: #070b14; color: #f8fafc; line-height: 1.55; }
+    .banner { background: linear-gradient(90deg, #1d4ed8, #059669); color: #fff; padding: 10px 18px; font-size: 13px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .banner a { background: #fff; color: #0f172a; padding: 5px 12px; border-radius: 99px; font-weight: 800; text-decoration: none; font-size: 12px; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 56px 20px; }
+    .hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 32px; align-items: center; }
+    h1 { font-size: clamp(30px, 4.4vw, 48px); line-height: 1.1; letter-spacing: -0.03em; margin: 14px 0; }
+    .card { background: #111827; border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
+    .btn { display: inline-block; background: #3b82f6; color: #fff; padding: 12px 22px; border-radius: 10px; font-weight: 700; text-decoration: none; margin-top: 16px; }
+    @media (max-width: 780px) { .hero { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    <span>⚡ <strong>Meloza Studio Live Sample (#SaaS-01)</strong> — Built in 15 mins. Want your own site rebuilt like this?</span>
+    <a href="https://www.creem.io/product/prod_3Yiswr2Jp8IgImhwfdWFLi" target="_blank">Claim Full Clean Source Pack ($149) →</a>
+  </div>
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <span style="color:#34d399;font-size:12px;font-weight:800;letter-spacing:0.06em;">SOC2-READY POSTGRES OBSERVABILITY</span>
+        <h1>Cut Slow Query Incidents by 82% Before Customers Notice</h1>
+        <p style="color:#94a3b8;font-size:17px;">Drop-in read-replica telemetry with zero-overhead index recommendations. Deployed in 90 seconds via Docker or Terraform.</p>
+        <a href="https://studio.meloza.app/#packages" class="btn">Back to Meloza Studio Packages →</a>
+      </div>
+      <div class="card">
+        <div style="font-size:13px;font-weight:700;margin-bottom:12px;color:#93c5fd;">Interactive Savings Estimator</div>
+        <label style="font-size:12px;color:#94a3b8;">Database Instances: <strong id="dbCnt" style="color:#fff;">12</strong></label>
+        <input type="range" min="2" max="60" value="12" style="width:100%;margin:10px 0 16px;" oninput="document.getElementById('dbCnt').textContent=this.value;document.getElementById('rdsSave').textContent='$'+(this.value*340).toLocaleString()+'/mo'" />
+        <div style="background:#0b1120;padding:14px;border-radius:10px;border:1px solid rgba(52,211,153,0.3);">
+          <div style="font-size:11px;color:#94a3b8;">Projected AWS RDS Spend Reduction</div>
+          <div id="rdsSave" style="font-size:28px;font-weight:900;color:#34d399;">$4,080/mo</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script data-meloza-analytics="studio">(function(){try{if(location.protocol!=='https:'||navigator.webdriver||/bot|crawl|spider|slurp|headless|lighthouse|pagespeed|gtmetrix|pingdom|curl|wget|python/i.test(navigator.userAgent||''))return;var s='studio',d=new Date(Date.now()+288e5).toISOString().slice(0,10).replace(/-/g,'_'),b='https://abacus.jasoncameron.dev/hit/meloza_analytics_9f4c2e8a/';fetch(b+'pv_'+s+'_'+d,{mode:'cors',keepalive:true}).catch(function(){});fetch(b+'tot_'+s,{mode:'cors',keepalive:true}).catch(function(){});var k='_mz_uv_'+s+'_'+d;if(!localStorage.getItem(k)){localStorage.setItem(k,'1');fetch(b+'uv_'+s+'_'+d,{mode:'cors',keepalive:true}).catch(function(){});}}catch(e){}})();</script>
+</body>
+</html>

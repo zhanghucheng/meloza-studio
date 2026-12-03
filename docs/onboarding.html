@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Confirmed — Meloza Studio Delivery Kickoff</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; background: #090b10; color: #f3f6fc; margin: 0; padding: 48px 20px; }
+    .card { max-width: 680px; margin: 0 auto; background: #11151f; border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 32px; }
+    .badge { display: inline-block; background: rgba(16,185,129,0.16); color: #34d399; padding: 5px 12px; border-radius: 99px; font-size: 12px; font-weight: 700; margin-bottom: 14px; }
+    h1 { margin: 0 0 10px; font-size: 28px; }
+    p { color: #94a3b8; line-height: 1.6; }
+    label { display: block; font-size: 13px; font-weight: 600; margin: 14px 0 6px; color: #cbd5e1; }
+    input, textarea { width: 100%; box-sizing: border-box; background: #0b0e16; border: 1px solid rgba(255,255,255,0.14); color: #fff; border-radius: 8px; padding: 10px 12px; font-size: 14px; }
+    button { margin-top: 18px; width: 100%; padding: 12px; border-radius: 10px; border: 0; background: #2563eb; color: #fff; font-weight: 700; font-size: 15px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="badge">✓ Creem Order Confirmed · Priority Queue Activated</span>
+    <h1>Let's Ship Your Source Bundle</h1>
+    <p>Thank you! Your order is locked in. If you already approved a custom preview link from us, simply paste that preview URL + your receipt email below and we will dispatch your full unlocked ZIP repository immediately. Otherwise, share your target URL / brief below to start your 24–48h sprint:</p>
+    <form onsubmit="submitBrief(event)">
+      <label>Creem Receipt Email</label>
+      <input id="email" type="email" required placeholder="founder@company.com" />
+      <label>Approved Preview URL or Project Brief / Repo Link</label>
+      <textarea id="brief" rows="5" required placeholder="Paste studio.meloza.app/demos/... OR your current website URL + key goals"></textarea>
+      <button type="submit">Generate Priority Dispatch Ticket & Send →</button>
+    </form>
+  </div>
+  <script>
+    function submitBrief(e) {
+      e.preventDefault();
+      const tier = new URLSearchParams(location.search).get('tier') || 'studio';
+      const email = document.getElementById('email').value.trim();
+      const brief = document.getElementById('brief').value.trim();
+      const subject = encodeURIComponent(`[Meloza Studio Paid Order - ${tier.toUpperCase()}] ${email}`);
+      const body = encodeURIComponent(`Receipt Email: ${email}\nPackage Tier: ${tier}\n\nBrief / Approved Demo:\n${brief}`);
+      location.href = `mailto:support@meloza.app?subject=${subject}&body=${body}`;
+    }
+  </script>
+  <script data-meloza-analytics="studio">(function(){try{if(location.protocol!=='https:'||navigator.webdriver||/bot|crawl|spider|slurp|headless|lighthouse|pagespeed|gtmetrix|pingdom|curl|wget|python/i.test(navigator.userAgent||''))return;var s='studio',d=new Date(Date.now()+288e5).toISOString().slice(0,10).replace(/-/g,'_'),b='https://abacus.jasoncameron.dev/hit/meloza_analytics_9f4c2e8a/';fetch(b+'pv_'+s+'_'+d,{mode:'cors',keepalive:true}).catch(function(){});fetch(b+'tot_'+s,{mode:'cors',keepalive:true}).catch(function(){});var k='_mz_uv_'+s+'_'+d;if(!localStorage.getItem(k)){localStorage.setItem(k,'1');fetch(b+'uv_'+s+'_'+d,{mode:'cors',keepalive:true}).catch(function(){});}}catch(e){}})();</script>
+</body>
+</html>
