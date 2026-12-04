@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Custom MCP Server Development in 48h — OAuth 2.1, Streamable HTTP &amp; Enterprise Tools | Meloza Studio</title>
+  <meta name="description" content="Fixed-price $299 custom Model Context Protocol (MCP) server development in 48 hours. Connect Postgres, Stripe, Jira, or internal APIs to Claude, Cursor &amp; ChatGPT with OAuth 2.1, row-level masking &amp; full TypeScript/Python source." />
+  <link rel="canonical" href="https://studio.meloza.app/custom-mcp-server-development.html" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "name": "48-Hour Custom MCP Server Development Sprint",
+        "provider": { "@type": "Organization", "name": "Meloza Studio", "url": "https://studio.meloza.app/" },
+        "url": "https://studio.meloza.app/custom-mcp-server-development.html",
+        "description": "Turnkey custom Model Context Protocol (MCP) server engineering in TypeScript or Python with Streamable HTTP, OAuth 2.1 PKCE / Bearer auth, read/write safety guards, Docker deployment, and full IP ownership.",
+        "offers": [
+          { "@type": "Offer", "name": "MCP Architecture & Config UI Sprint", "price": "149.00", "priceCurrency": "USD", "url": "https://www.creem.io/product/prod_3Yiswr2Jp8IgImhwfdWFLi" },
+          { "@type": "Offer", "name": "Custom Production MCP Server Source Kit (48h)", "price": "299.00", "priceCurrency": "USD", "url": "https://www.creem.io/product/prod_3EP4IaeqGK5Tavym5pYD87" },
+          { "@type": "Offer", "name": "Full-Stack MCP SaaS Launch + Docs + Pitch Bundle", "price": "499.00", "priceCurrency": "USD", "url": "https://www.creem.io/product/prod_4p3qtLQiE2DtdIPiet34Av" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What clients will my custom MCP server work with?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Every MCP server we ship conforms to the official Model Context Protocol specification (both stdio npx/uvx and remote Streamable HTTP with OAuth 2.1 / Bearer tokens), working out of the box in Claude Desktop, Claude.ai Connectors, Cursor, Windsurf, VS Code Copilot, and OpenAI Agents SDK." }
+          },
+          {
+            "@type": "Question",
+            "name": "How do you prevent AI agents from running destructive database or API mutations?",
+            "acceptedAnswer": { "@type": "Answer", "text": "We enforce strict Zod/Pydantic input validation, read-only SQL transactions, PII field redaction, per-tool rate limits, and explicit human-in-the-loop confirmation flags for any write tool." }
+          },
+          {
+            "@type": "Question",
+            "name": "Do we own 100% of the source code and IP?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. You receive a clean, MIT/proprietary-ready Git repository with automated tests, Dockerfile, one-click client config snippets, and a 30-second 1080p walkthrough MP4 within 48 hours." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #090b10; --surface: #11151f; --surface-2: #171d2b;
+      --border: rgba(255,255,255,0.09); --text: #f3f6fc; --muted: #94a3b8;
+      --accent: #3b82f6; --emerald: #10b981; --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", sans-serif;
+      background: radial-gradient(circle at 18% 0%, rgba(59,130,246,0.15), transparent 40%),
+                  radial-gradient(circle at 82% 8%, rgba(16,185,129,0.11), transparent 36%), var(--bg);
+      color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+    header {
+      position: sticky; top: 0; z-index: 50; backdrop-filter: blur(16px);
+      background: rgba(9,11,16,0.84); border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 66px; gap: 14px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; }
+    .brand-badge {
+      width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(135deg, #3b82f6, #10b981);
+      display: grid; place-items: center; font-weight: 900; color: #fff; font-size: 15px;
+    }
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .lang-btn {
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      padding: 6px 12px; border-radius: 99px; font-size: 13px; cursor: pointer; font-weight: 600;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 20px; border-radius: 10px; font-weight: 700; font-size: 14px;
+      cursor: pointer; border: 1px solid transparent; transition: transform 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: linear-gradient(135deg, #2563eb, #3b82f6); color: #fff; box-shadow: 0 8px 24px rgba(59,130,246,0.3); }
+    .btn-emerald { background: linear-gradient(135deg, #059669, #10b981); color: #fff; box-shadow: 0 8px 24px rgba(16,185,129,0.26); }
+    .btn-ghost { background: var(--surface); border-color: var(--border); color: var(--text); }
+    .hero { padding: 64px 0 42px; text-align: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 99px;
+      font-size: 12px; font-weight: 700; background: rgba(59,130,246,0.14); color: #93c5fd;
+      border: 1px solid rgba(59,130,246,0.32); margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(30px, 4.8vw, 52px); line-height: 1.12; letter-spacing: -0.03em; max-width: 900px; margin: 0 auto 16px; font-weight: 850; }
+    .grad { background: linear-gradient(90deg, #60a5fa, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .sub { font-size: clamp(16px, 2vw, 18.5px); color: var(--muted); max-width: 740px; margin: 0 auto 28px; }
+    .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 34px; }
+    .section { padding: 48px 0; }
+    .sec-head { text-align: center; margin-bottom: 28px; }
+    .sec-head h2 { font-size: clamp(23px, 3.2vw, 34px); letter-spacing: -0.02em; margin-bottom: 8px; }
+    .sec-head p { color: var(--muted); font-size: 15px; max-width: 680px; margin: 0 auto; }
+
+    /* Interactive MCP Sandbox */
+    .sandbox {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    }
+    .sandbox-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+    .tool-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tool-tab {
+      padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--muted); font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .tool-tab.active { background: rgba(59,130,246,0.18); color: #fff; border-color: var(--accent); }
+    .sandbox-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 18px; }
+    .code-box {
+      background: #070a11; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px;
+      padding: 16px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px;
+      color: #cbd5e1; overflow-x: auto; line-height: 1.55; white-space: pre-wrap;
+    }
+    .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+    .kpi-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+    .kpi-val { font-size: 20px; font-weight: 800; color: #34d399; margin-top: 2px; }
+
+    /* Pricing */
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
+    .price-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 26px 22px; display: flex; flex-direction: column; justify-content: space-between; position: relative;
+    }
+    .price-card.featured {
+      border-color: #3b82f6; box-shadow: 0 0 0 1px #3b82f6, 0 24px 50px rgba(59,130,246,0.22);
+      background: linear-gradient(180deg, rgba(37,99,235,0.11), var(--surface) 38%);
+    }
+    .pop-tag {
+      position: absolute; top: -12px; right: 20px; background: linear-gradient(90deg, #2563eb, #10b981);
+      color: #fff; font-size: 11px; font-weight: 800; padding: 4px 12px; border-radius: 99px;
+    }
+    .tier-price { font-size: 36px; font-weight: 900; margin: 8px 0 4px; }
+    .tier-price span { font-size: 13px; font-weight: 500; color: var(--muted); }
+    .check-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin: 14px 0; font-size: 13.5px; }
+    .check-list li::before { content: "✓ "; color: #34d399; font-weight: 800; }
+    .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    .faq-item h3 { font-size: 15px; margin-bottom: 6px; color: #fff; }
+    .faq-item p { font-size: 13.5px; color: var(--muted); }
+    footer { border-top: 1px solid var(--border); padding: 34px 0; margin-top: 40px; color: var(--muted); font-size: 13px; text-align: center; }
+    [data-zh] { display: none; }
+    body.zh [data-en] { display: none; }
+    body.zh [data-zh] { display: inline; }
+    body.zh div[data-zh], body.zh p[data-zh], body.zh h1[data-zh], body.zh h2[data-zh], body.zh h3[data-zh], body.zh ul[data-zh] { display: block; }
+    body.zh div[data-en], body.zh p[data-en], body.zh h1[data-en], body.zh h2[data-en], body.zh h3[data-en], body.zh ul[data-en] { display: none; }
+    @media (max-width: 860px) { .sandbox-grid, .pricing-grid, .kpi-row, .faq-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="/" class="brand">
+        <span class="brand-badge">M</span>
+        <span>Meloza Studio <small style="color:var(--muted);font-weight:600;">/ MCP Engineering</small></span>
+      </a>
+      <div class="nav-actions">
+        <a href="/demos/enterprise-mcp-gateway-sample.html" class="btn btn-ghost" style="padding:7px 13px;font-size:12.5px;">
+          <span data-en>Full-Screen Sample ↗</span><span data-zh>全屏交互样片 ↗</span>
+        </a>
+        <button class="lang-btn" onclick="document.body.classList.toggle('zh')">中文 / EN</button>
+        <a href="https://www.creem.io/product/prod_3EP4IaeqGK5Tavym5pYD87" target="_blank" rel="noopener" class="btn btn-primary" style="padding:8px 14px;font-size:13px;">
+          <span data-en>Lock 48h Sprint ($299) →</span><span data-zh>锁单 48h 定制 ($299) →</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="pill">
+        <span data-en>⚡ PRODUCTION MCP ENGINEERING · STREAMABLE HTTP + OAUTH 2.1 · 48H DELIVERY</span>
+        <span data-zh>⚡ 企业级 MCP Server 极速定制 · 支持 OAuth 2.1 与本地/远程双传输 · 48小时交付源码</span>
+      </div>
+      <h1 data-en>Ship Your Custom <span class="grad">Model Context Protocol (MCP)</span> Server in 48 Hours</h1>
+      <h1 data-zh>48 小时极速交付专属 <span class="grad">企业级 MCP Server</span> 生产源码</h1>
+      <p class="sub" data-en>Turn your SaaS API, Postgres warehouse, Stripe billing, or internal workflow into an authenticated Claude, Cursor &amp; ChatGPT connector — complete with OAuth 2.1 PKCE, PII masking, Docker deploy, and 100% IP ownership for a flat $299.</p>
+      <p class="sub" data-zh>将您的内部业务 API、Postgres 数据库、支付账单或飞书/Jira 工作流封装为安全的 Claude / Cursor / ChatGPT 原生工具连接器。内置权限守卫、字段脱敏与 Docker 一键部署，$299 一口价买断全部源码。</p>
+      <div class="hero-cta">
+        <a href="https://www.creem.io/product/prod_3EP4IaeqGK5Tavym5pYD87" target="_blank" rel="noopener" class="btn btn-primary">
+          <span data-en>Start 48h Custom MCP Sprint ($299) →</span>
+          <span data-zh>立即预定 $299 MCP 源码定制包 →</span>
+        </a>
+        <a href="/demos/enterprise-mcp-gateway-sample.html" class="btn btn-ghost">
+          <span data-en>Open Full-Screen Gateway Demo →</span>
+          <span data-zh>打开全屏企业网关样片 →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="sec-head">
+        <h2 data-en>Interactive MCP Tool Inspector &amp; Security Sandbox</h2>
+        <h2 data-zh>在线交互式 MCP 工具协议与安全脱敏沙盒</h2>
+        <p data-en>Test how we structure validated schemas, PII redaction, and Streamable HTTP / stdio payloads for real B2B stacks.</p>
+        <p data-zh>点击切换不同企业场景，实时预览我们交付的 JSON-RPC 2.0 协议载荷、权限审计与工程工时节省。</p>
+      </div>
+
+      <div class="sandbox">
+        <div class="sandbox-top">
+          <div class="tool-tabs">
+            <button class="tool-tab active" onclick="setScenario(0)">1. Postgres BI + PII Masking</button>
+            <button class="tool-tab" onclick="setScenario(1)">2. Stripe / Creem Refund Guard</button>
+            <button class="tool-tab" onclick="setScenario(2)">3. Jira + GitHub Release Triage</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:12.5px;">
+            <span style="color:var(--muted);" data-en>Transport:</span>
+            <span style="color:var(--muted);" data-zh>传输模式：</span>
+            <select id="transportSel" onchange="renderSandbox()" style="background:var(--surface-2);color:#fff;border:1px solid var(--border);padding:6px 10px;border-radius:8px;font-weight:600;">
+              <option value="http">Streamable HTTP + OAuth 2.1</option>
+              <option value="stdio">Local stdio (npx / uvx)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="sandbox-grid">
+          <div>
+            <div style="font-size:12px;font-weight:700;color:#93c5fd;margin-bottom:8px;">MCP Request &amp; Guardrail Policy</div>
+            <pre class="code-box" id="reqBox"></pre>
+            <div style="margin-top:14px;">
+              <label style="font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;">
+                <span data-en>Daily Agent Tool Calls Across Team:</span>
+                <span data-zh>团队每日 Agent 工具调用次数：</span>
+                <strong id="callsLbl" style="color:#fff;">450 calls/day</strong>
+              </label>
+              <input type="range" min="50" max="2500" step="50" value="450" style="width:100%;margin-top:8px;" oninput="updateCalls(this.value)" />
+            </div>
+          </div>
+          <div>
+            <div style="font-size:12px;font-weight:700;color:#34d399;margin-bottom:8px;">Sanitized Structured Response (JSON-RPC 2.0)</div>
+            <pre class="code-box" id="resBox"></pre>
+          </div>
+        </div>
+
+        <div class="kpi-row">
+          <div class="kpi-card">
+            <div style="font-size:11.5px;color:var(--muted);" data-en>In-House Build Cost Avoided</div>
+            <div style="font-size:11.5px;color:var(--muted);" data-zh>节省自研摸索研发成本</div>
+            <div class="kpi-val">$4,800+ (3 wks → 48h)</div>
+          </div>
+          <div class="kpi-card">
+            <div style="font-size:11.5px;color:var(--muted);" data-en>Monthly Ops Time Saved</div>
+            <div style="font-size:11.5px;color:var(--muted);" data-zh>每月节省人工查表/排障工时</div>
+            <div class="kpi-val" id="opsSaved">112 hrs/mo</div>
+          </div>
+          <div class="kpi-card">
+            <div style="font-size:11.5px;color:var(--muted);" data-en>Security Posture</div>
+            <div style="font-size:11.5px;color:var(--muted);" data-zh>生产级安全基线</div>
+            <div class="kpi-val" style="color:#f59e0b;">Read-Only TX + Audit Log</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <div class="sec-head">
+        <h2 data-en>Fixed-Price Turnkey MCP &amp; Launch Packages</h2>
+        <h2 data-zh>一口价透明交付方案（Creem 担保合规结账）</h2>
+        <p data-en>Zero hourly billing surprises. Instant tax-compliant invoice via Creem, or email support@meloza.app for a free 15-minute schema preview.</p>
+        <p data-zh>拒绝按小时磨洋工。支持美元直付自动开具合规发票，或发邮件至 support@meloza.app 先看 15 分钟工具架构小样。</p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div>
+            <div style="font-size:18px;font-weight:800;" data-en>MCP Config Portal &amp; Spec Sprint</div>
+            <div style="font-size:18px;font-weight:800;" data-zh>MCP 开发者落地页 / 配置生成器包</div>
+            <div class="tier-price">$149 <span>one-time</span></div>
+            <ul class="check-list" data-en>
+              <li>Custom developer docs &amp; interactive `claude_desktop_config.json` generator page</li>
+              <li>OpenAPI-to-MCP tool schema blueprint + security threat review</li>
+              <li>Responsive HTML/React codebase delivered in 24 hours</li>
+            </ul>
+            <ul class="check-list" data-zh>
+              <li>定制开发者接入落地页 + 一键生成 Cursor / Claude 配置器</li>
+              <li>现有 OpenAPI 接口转 MCP Schema 架构与权限清单设计</li>
+              <li>24 小时内交付全套响应式源码</li>
+            </ul>
+          </div>
+          <a class="btn btn-ghost" style="width:100%;margin-top:14px;" href="https://www.creem.io/product/prod_3Yiswr2Jp8IgImhwfdWFLi" target="_blank" rel="noopener">Order $149 Spec &amp; Portal →</a>
+        </div>
+
+        <div class="price-card featured">
+          <div class="pop-tag">MOST POPULAR · 48H TURNKEY</div>
+          <div>
+            <div style="font-size:18px;font-weight:800;" data-en>Custom Production MCP Server Kit</div>
+            <div style="font-size:18px;font-weight:800;" data-zh>企业级定制 MCP Server 完整源码包</div>
+            <div class="tier-price">$299 <span>one-time</span></div>
+            <ul class="check-list" data-en>
+              <li>Up to 8 custom MCP tools + resources in TypeScript (`@modelcontextprotocol/sdk`) or Python (`FastMCP`)</li>
+              <li>Streamable HTTP + OAuth 2.1 Bearer auth AND local `npx`/`uvx` stdio mode</li>
+              <li>Zod/Pydantic validation, PII masking, rate limiting &amp; unit test suite</li>
+              <li>Dockerfile + 30-sec 1080p live Claude/Cursor walkthrough MP4</li>
+            </ul>
+            <ul class="check-list" data-zh>
+              <li>定制最多 8 个核心业务 MCP Tools / Resources（TypeScript 或 Python）</li>
+              <li>同时支持远程 Streamable HTTP (OAuth 2.1 鉴权) 与本地 `npx` 启动</li>
+              <li>内置参数强校验、敏感字段脱敏、只读事务守卫与自动化测试</li>
+              <li>附赠 Dockerfile 部署配置 + 30秒实机调用高清演示视频</li>
+            </ul>
+          </div>
+          <a class="btn btn-primary" style="width:100%;margin-top:14px;" href="https://www.creem.io/product/prod_3EP4IaeqGK5Tavym5pYD87" target="_blank" rel="noopener">Order $299 Custom MCP Kit →</a>
+        </div>
+
+        <div class="price-card">
+          <div>
+            <div style="font-size:18px;font-weight:800;" data-en>Full-Stack MCP Product &amp; Pitch Bundle</div>
+            <div style="font-size:18px;font-weight:800;" data-zh>MCP 商业化全栈首发 + 路演 BP 全案</div>
+            <div class="tier-price">$499 <span>one-time</span></div>
+            <ul class="check-list" data-en>
+              <li>Everything in the $299 Custom Production MCP Server Kit</li>
+              <li>High-converting marketing landing page + API key / Stripe / Creem metering hook</li>
+              <li>15-slide consulting-grade investor/enterprise `.pptx` deck</li>
+              <li>16:9 Web/X + 9:16 short-form product launch videos (72h delivery)</li>
+            </ul>
+            <ul class="check-list" data-zh>
+              <li>包含 $299 档全部生产级 MCP Server 源码与鉴权体系</li>
+              <li>配套高转化商业官网落地页 + API Key 计费闭环接入</li>
+              <li>配套 15 页麦肯锡级融资路演 / 企业客户推介可编辑 PPTX</li>
+              <li>72 小时内交付全套源码 + 横竖双尺寸产品宣传视频</li>
+            </ul>
+          </div>
+          <a class="btn btn-emerald" style="width:100%;margin-top:14px;" href="https://www.creem.io/product/prod_4p3qtLQiE2DtdIPiet34Av" target="_blank" rel="noopener">Order $499 Full Launch Bundle →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="faq-grid">
+        <div class="faq-item">
+          <h3 data-en>Which AI clients are supported out of the box?</h3>
+          <h3 data-zh>交付的 MCP Server 支持哪些主流客户端？</h3>
+          <p data-en>Claude Desktop, Claude.ai Remote Connectors, Cursor, Windsurf, VS Code GitHub Copilot, Cline, and OpenAI / LangGraph MCP adapters.</p>
+          <p data-zh>原生兼容 Claude Desktop、Claude 网页远程连接器、Cursor、Windsurf、VS Code Copilot 以及 OpenAI Agents SDK。</p>
+        </div>
+        <div class="faq-item">
+          <h3 data-en>How does onboarding work right after checkout?</h3>
+          <h3 data-zh>下单后如何对接需求与验收？</h3>
+          <p data-en>After Creem checkout (or emailing support@meloza.app), share your OpenAPI spec, DB schema, or rough Notion doc. You get a working preview within 24h and final repo in 48h.</p>
+          <p data-zh>通过 Creem 锁单或发送接口文档至 support@meloza.app 后，24小时内即可在线实测预览，48小时内交付完整 Git 仓库源码。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div style="margin-bottom:8px;"><strong>Meloza Studio</strong> · Turnkey MCP Engineering, Clickable MVPs &amp; Conversion Sprints</div>
+      <div style="display:flex;justify-content:center;gap:18px;flex-wrap:wrap;">
+        <a href="/">Studio Home</a>
+        <a href="/clickable-mvp-prototype-sprint.html">48h Clickable MVP Sprint</a>
+        <a href="/demos/enterprise-mcp-gateway-sample.html">MCP Gateway Demo</a>
+        <a href="/terms.html">Terms &amp; Refund</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="mailto:support@meloza.app">support@meloza.app</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const SCENARIOS = [
+      {
+        tool: "query_revenue_cohort",
+        scope: "analytics:read (READ ONLY SQL TX · PII REDACTED)",
+        args: { cohort_month: "2026-11", segment: "enterprise", limit: 5 },
+        result: {
+          rows_returned: 5,
+          mrr_usd: 48290,
+          net_dollar_retention: "119.4%",
+          pii_fields_masked: ["customer_email", "tax_id"],
+          execution_ms: 18
+        }
+      },
+      {
+        tool: "issue_guarded_refund",
+        scope: "billing:refund_cap_200 (HUMAN CONFIRMATION REQUIRED > $200)",
+        args: { order_id: "ord_9f82c1", amount_usd: 149.00, reason: "duplicate_charge" },
+        result: {
+          status: "approved_within_policy",
+          refund_id: "re_3Km92Lx",
+          idempotency_key: "idem_ord_9f82c1_v1",
+          audit_trail_logged: true,
+          execution_ms: 42
+        }
+      },
+      {
+        tool: "triage_release_regressions",
+        scope: "eng:read_triage (GITHUB + JIRA CROSS-LINK)",
+        args: { release_tag: "v2.4.0", severity: "P0_P1" },
+        result: {
+          matched_prs: ["#418", "#422"],
+          linked_jira_tickets: ["ENG-1094", "ENG-1102"],
+          suggested_rollback_sha: "7c91e4b",
+          execution_ms: 31
+        }
+      }
+    ];
+    let curIdx = 0;
+    function setScenario(i) {
+      curIdx = i;
+      document.querySelectorAll('.tool-tab').forEach((b, idx) => b.classList.toggle('active', idx === i));
+      renderSandbox();
+    }
+    function renderSandbox() {
+      const s = SCENARIOS[curIdx];
+      const mode = document.getElementById('transportSel').value;
+      const endpoint = mode === 'http'
+        ? "POST https://mcp.yourcompany.com/mcp (Authorization: Bearer oauth2_pkce_tok_***)"
+        : "STDIO npx -y @yourcompany/mcp-server --read-only";
+      document.getElementById('reqBox').textContent =
+        "// " + endpoint + "\n" +
+        "// Guardrail: " + s.scope + "\n" +
+        JSON.stringify({ jsonrpc: "2.0", id: 101, method: "tools/call", params: { name: s.tool, arguments: s.args } }, null, 2);
+      document.getElementById('resBox').textContent =
+        JSON.stringify({ jsonrpc: "2.0", id: 101, result: { content: [{ type: "text", text: JSON.stringify(s.result, null, 2) }], isError: false } }, null, 2);
+    }
+    function updateCalls(v) {
+      const n = Number(v);
+      document.getElementById('callsLbl').textContent = n.toLocaleString() + " calls/day";
+      document.getElementById('opsSaved').textContent = Math.max(12, Math.round(n * 0.25)).toLocaleString() + " hrs/mo";
+    }
+    if (location.search.includes('lang=zh') || (navigator.language && navigator.language.toLowerCase().startsWith('zh') && !location.search.includes('lang=en'))) {
+      document.body.classList.add('zh');
+    }
+    renderSandbox();
+  </script>
+  <script data-meloza-analytics="studio">(function(){try{if(location.protocol!=='https:'||navigator.webdriver||/bot|crawl|spider|slurp|headless|lighthouse|pagespeed|gtmetrix|pingdom|curl|wget|python/i.test(navigator.userAgent||''))return;var s='studio',d=new Date(Date.now()+288e5).toISOString().slice(0,10).replace(/-/g,'_'),b='https://abacus.jasoncameron.dev/hit/meloza_analytics_9f4c2e8a/';fetch(b+'pv_'+s+'_'+d,{mode:'cors',keepalive:true}).catch(function(){});fetch(b+'tot_'+s,{mode:'cors',keepalive:true}).catch(function(){});var k='_mz_uv_'+s+'_'+d;if(!localStorage.getItem(k)){localStorage.setItem(k,'1');fetch(b+'uv_'+s+'_'+d,{mode:'cors',keepalive:true}).catch(function(){});}}catch(e){}})();</script>
+</body>
+</html>

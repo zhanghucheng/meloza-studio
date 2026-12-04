@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Sample — Enterprise MCP Gateway &amp; Audit Console | Meloza Studio</title>
+  <meta name="description" content="Interactive live sample of a custom enterprise Model Context Protocol (MCP) gateway console with OAuth 2.1 scopes, PII redaction, and live tool testing. Built by Meloza Studio ($299 / 48h)." />
+  <link rel="canonical" href="https://studio.meloza.app/demos/enterprise-mcp-gateway-sample.html" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; background: #060911; color: #f8fafc; line-height: 1.55; }
+    .banner {
+      background: linear-gradient(90deg, #1d4ed8, #059669); color: #fff; padding: 10px 18px;
+      font-size: 13px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    }
+    .banner a { background: #fff; color: #0f172a; padding: 5px 13px; border-radius: 99px; font-weight: 800; text-decoration: none; font-size: 12px; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 36px 20px 60px; }
+    .console { background: #0f1523; border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.55); }
+    .top-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 18px; }
+    .grid { display: grid; grid-template-columns: 320px 1fr; gap: 18px; }
+    .tool-item {
+      background: #161f33; border: 1px solid rgba(255,255,255,0.08); border-radius: 10px;
+      padding: 12px 14px; margin-bottom: 10px; cursor: pointer;
+    }
+    .tool-item.active { border-color: #3b82f6; background: rgba(59,130,246,0.15); }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: 11px; font-weight: 700; background: rgba(16,185,129,0.18); color: #34d399; }
+    pre { background: #070b13; border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 14px; font-size: 12.5px; color: #cbd5e1; overflow-x: auto; min-height: 220px; }
+    .run-btn { background: #2563eb; color: #fff; border: none; padding: 9px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 13px; }
+    @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    <span>⚡ <strong>Meloza Studio Live Sample (#MCP-04)</strong> — Custom OAuth 2.1 MCP Server + Admin Audit Console delivered in 48h.</span>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a href="/custom-mcp-server-development.html" style="background:rgba(255,255,255,0.18);color:#fff;">View Spec &amp; FAQ</a>
+      <a href="https://www.creem.io/product/prod_3EP4IaeqGK5Tavym5pYD87" target="_blank" rel="noopener">Order Custom MCP Kit ($299) →</a>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="console">
+      <div class="top-row">
+        <div>
+          <span class="badge">CONNECTED · STREAMABLE HTTP v2025-03-26</span>
+          <h1 style="font-size:22px;margin-top:6px;">AcmeCloud Production MCP Gateway Inspector</h1>
+        </div>
+        <button class="run-btn" onclick="simulateCall()">▶ Execute Live JSON-RPC Call</button>
+      </div>
+
+      <div class="grid">
+        <div>
+          <div class="tool-item active" onclick="pickTool(0, this)">
+            <div style="font-weight:700;font-size:14px;">sql_readonly_cohort</div>
+            <div style="font-size:12px;color:#94a3b8;">Read-only warehouse analytics with automatic SSN/email masking.</div>
+          </div>
+          <div class="tool-item" onclick="pickTool(1, this)">
+            <div style="font-weight:700;font-size:14px;">sync_crm_deal_stage</div>
+            <div style="font-size:12px;color:#94a3b8;">Idempotent HubSpot/Salesforce stage update with audit webhook.</div>
+          </div>
+          <div class="tool-item" onclick="pickTool(2, this)">
+            <div style="font-weight:700;font-size:14px;">generate_claude_config</div>
+            <div style="font-size:12px;color:#94a3b8;">One-click Cursor &amp; Claude Desktop JSON snippet with scoped token.</div>
+          </div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;color:#94a3b8;margin-bottom:6px;">
+            <span id="statusTxt">Ready · Scope verified (`mcp:tools:execute`)</span>
+            <span id="latTxt">Latency: 19 ms</span>
+          </div>
+          <pre id="outPre"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PAYLOADS = [
+      { lat: "19 ms", data: { tool: "sql_readonly_cohort", tx_mode: "READ ONLY", masked_columns: ["email", "card_last4"], result: [{ plan: "Pro Annual", active_orgs: 312, arr_usd: 215280 }, { plan: "Team Monthly", active_orgs: 640, arr_usd: 145920 }] } },
+      { lat: "34 ms", data: { tool: "sync_crm_deal_stage", idempotency_key: "deal_8841_stage_won", previous_stage: "Contract Sent", new_stage: "Closed Won", slack_audit_notified: true } },
+      { lat: "8 ms", data: { mcpServers: { "acme-prod": { url: "https://mcp.acmecloud.io/mcp", headers: { Authorization: "Bearer mcp_live_scoped_9f2a..." } } } } }
+    ];
+    let idx = 0;
+    function pickTool(i, el) {
+      idx = i;
+      document.querySelectorAll('.tool-item').forEach(x => x.classList.remove('active'));
+      el.classList.add('active');
+      simulateCall();
+    }
+    function simulateCall() {
+      const p = PAYLOADS[idx];
+      document.getElementById('statusTxt').textContent = "200 OK · Audited @ " + new Date().toISOString().slice(11, 19) + " UTC";
+      document.getElementById('latTxt').textContent = "Latency: " + p.lat;
+      document.getElementById('outPre').textContent = JSON.stringify(p.data, null, 2);
+    }
+    simulateCall();
+  </script>
+  <script data-meloza-analytics="studio">(function(){try{if(location.protocol!=='https:'||navigator.webdriver||/bot|crawl|spider|slurp|headless|lighthouse|pagespeed|gtmetrix|pingdom|curl|wget|python/i.test(navigator.userAgent||''))return;var s='studio',d=new Date(Date.now()+288e5).toISOString().slice(0,10).replace(/-/g,'_'),b='https://abacus.jasoncameron.dev/hit/meloza_analytics_9f4c2e8a/';fetch(b+'pv_'+s+'_'+d,{mode:'cors',keepalive:true}).catch(function(){});fetch(b+'tot_'+s,{mode:'cors',keepalive:true}).catch(function(){});var k='_mz_uv_'+s+'_'+d;if(!localStorage.getItem(k)){localStorage.setItem(k,'1');fetch(b+'uv_'+s+'_'+d,{mode:'cors',keepalive:true}).catch(function(){});}}catch(e){}})();</script>
+</body>
+</html>

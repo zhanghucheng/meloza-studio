@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live MVP Sample — ClauseGuard AI Legal Copilot Prototype | Meloza Studio</title>
+  <meta name="description" content="Interactive clickable B2B AI SaaS MVP prototype built in 48 hours by Meloza Studio ($299 turnkey package)." />
+  <link rel="canonical" href="https://studio.meloza.app/demos/investor-ai-copilot-mvp-sample.html" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; background: #070b14; color: #f8fafc; line-height: 1.55; }
+    .banner {
+      background: linear-gradient(90deg, #059669, #2563eb); color: #fff; padding: 10px 18px;
+      font-size: 13px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    }
+    .banner a { background: #fff; color: #0f172a; padding: 5px 13px; border-radius: 99px; font-weight: 800; text-decoration: none; font-size: 12px; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 34px 20px 60px; }
+    .app { background: #101726; border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.5); }
+    .cols { display: grid; grid-template-columns: 280px 1fr; gap: 18px; margin-top: 18px; }
+    .clause { background: #182238; border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 12px; margin-bottom: 10px; cursor: pointer; }
+    .clause.active { border-color: #10b981; background: rgba(16,185,129,0.14); }
+    .panel { background: #090e1a; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 18px; }
+    .act-btn { background: #10b981; color: #052e16; border: none; padding: 8px 14px; border-radius: 8px; font-weight: 800; cursor: pointer; font-size: 13px; margin-top: 12px; }
+    @media (max-width: 800px) { .cols { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    <span>🚀 <strong>Meloza Studio Clickable MVP Sample (#MVP-05)</strong> — Investor-ready Web App Prototype delivered in 48h.</span>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a href="/clickable-mvp-prototype-sprint.html" style="background:rgba(255,255,255,0.18);color:#fff;">Sprint Details</a>
+      <a href="https://www.creem.io/product/prod_3EP4IaeqGK5Tavym5pYD87" target="_blank" rel="noopener">Order Your 48h MVP ($299) →</a>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="app">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <div>
+          <div style="font-size:12px;color:#34d399;font-weight:800;">CLAUSEGUARD AI · SERIES SEED DEMO WORKSPACE</div>
+          <h1 style="font-size:22px;margin-top:4px;">Enterprise Vendor Contract Risk Review</h1>
+        </div>
+        <div id="scoreBadge" style="background:rgba(245,158,11,0.18);color:#fbbf24;padding:6px 14px;border-radius:99px;font-size:13px;font-weight:800;">Overall Risk: 78 / 100 (2 Blockers)</div>
+      </div>
+
+      <div class="cols">
+        <div>
+          <div class="clause active" onclick="selClause(0, this)">
+            <div style="font-size:13.5px;font-weight:700;">§9.2 Uncapped Indemnity</div>
+            <div style="font-size:11.5px;color:#f87171;">HIGH RISK · $1.2M Exposure</div>
+          </div>
+          <div class="clause" onclick="selClause(1, this)">
+            <div style="font-size:13.5px;font-weight:700;">§14.1 Silent Auto-Renewal</div>
+            <div style="font-size:11.5px;color:#fbbf24;">MEDIUM RISK · 90-Day Lock</div>
+          </div>
+          <div class="clause" onclick="selClause(2, this)">
+            <div style="font-size:13.5px;font-weight:700;">§6.4 AI Training Opt-Out</div>
+            <div style="font-size:11.5px;color:#34d399;">SAFE · Zero Model Retention</div>
+          </div>
+        </div>
+        <div class="panel" id="detailPanel"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ITEMS = [
+      { title: "§9.2 Limitation of Liability & Indemnity", bad: "Supplier shall indemnify Customer without monetary ceiling for any third-party workflow interruption.", fix: "Aggregate liability under this Agreement shall not exceed 12 months of Fees paid ($48,000 USD).", score: "Risk drops 78 → 24 after accepting redline" },
+      { title: "§14.1 Term & Silent 3-Year Auto-Renewal", bad: "Agreement automatically renews for successive 36-month terms unless cancelled 90 days prior.", fix: "Renews month-to-month unless mutually executed in writing 30 days prior to expiration.", score: "Saves $144,000 unwanted multi-year lock-in" },
+      { title: "§6.4 Customer Data & Zero LLM Training", bad: "Verified compliant: Customer inputs and outputs are isolated per tenant and excluded from model training.", fix: "No redline required — SOC2 Type II addendum matched.", score: "Compliant with Enterprise Security Policy v4" }
+    ];
+    let resolved = 0;
+    function selClause(i, el) {
+      document.querySelectorAll('.clause').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      const it = ITEMS[i];
+      document.getElementById('detailPanel').innerHTML = `
+        <h2 style="font-size:17px;margin-bottom:10px;">${it.title}</h2>
+        <div style="background:#231217;padding:12px;border-radius:8px;color:#fca5a5;font-size:13px;margin-bottom:10px;"><strong>Current Clause:</strong> ${it.bad}</div>
+        <div style="background:#0d241c;padding:12px;border-radius:8px;color:#6ee7b7;font-size:13px;"><strong>Recommended Redline:</strong> ${it.fix}</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:12px;">
+          <span style="font-size:12px;color:#94a3b8;">${it.score}</span>
+          <button class="act-btn" onclick="acceptFix()">✓ Apply Redline to Contract</button>
+        </div>`;
+    }
+    function acceptFix() {
+      resolved++;
+      document.getElementById('scoreBadge').textContent = "Redlines Applied (" + resolved + ") · Ready for CFO Sign-Off ✓";
+      document.getElementById('scoreBadge').style.color = "#34d399";
+    }
+    selClause(0, document.querySelector('.clause'));
+  </script>
+  <script data-meloza-analytics="studio">(function(){try{if(location.protocol!=='https:'||navigator.webdriver||/bot|crawl|spider|slurp|headless|lighthouse|pagespeed|gtmetrix|pingdom|curl|wget|python/i.test(navigator.userAgent||''))return;var s='studio',d=new Date(Date.now()+288e5).toISOString().slice(0,10).replace(/-/g,'_'),b='https://abacus.jasoncameron.dev/hit/meloza_analytics_9f4c2e8a/';fetch(b+'pv_'+s+'_'+d,{mode:'cors',keepalive:true}).catch(function(){});fetch(b+'tot_'+s,{mode:'cors',keepalive:true}).catch(function(){});var k='_mz_uv_'+s+'_'+d;if(!localStorage.getItem(k)){localStorage.setItem(k,'1');fetch(b+'uv_'+s+'_'+d,{mode:'cors',keepalive:true}).catch(function(){});}}catch(e){}})();</script>
+</body>
+</html>

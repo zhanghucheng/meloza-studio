@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>48-Hour Clickable MVP Prototype Sprint — Real Code, Not Dead Wireframes ($299) | Meloza Studio</title>
+  <meta name="description" content="Turn your startup idea or PRD into an investor-ready, real-code clickable Web MVP prototype in 48 hours for a flat $299. Includes interactive data states, 1080p pitch walkthrough MP4, and full Git source." />
+  <link rel="canonical" href="https://studio.meloza.app/clickable-mvp-prototype-sprint.html" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "name": "48-Hour Clickable MVP Prototype & Investor Pitch Sprint",
+        "provider": { "@type": "Organization", "name": "Meloza Studio", "url": "https://studio.meloza.app/" },
+        "url": "https://studio.meloza.app/clickable-mvp-prototype-sprint.html",
+        "description": "Fixed-price 48-hour clickable SaaS MVP prototypes built in clean HTML/React/TypeScript code with real interactive states, customer-validation landing pages, and consulting-grade investor pitch decks.",
+        "offers": [
+          { "@type": "Offer", "name": "24h Validation Landing Page OR 15-Slide Investor Deck", "price": "149.00", "priceCurrency": "USD", "url": "https://www.creem.io/product/prod_3Yiswr2Jp8IgImhwfdWFLi" },
+          { "@type": "Offer", "name": "48h Clickable Multi-Screen MVP Prototype + HD Video", "price": "299.00", "priceCurrency": "USD", "url": "https://www.creem.io/product/prod_3EP4IaeqGK5Tavym5pYD87" },
+          { "@type": "Offer", "name": "72h Full-Stack MVP + Landing Page + Pitch Deck + Dual Videos", "price": "499.00", "priceCurrency": "USD", "url": "https://www.creem.io/product/prod_4p3qtLQiE2DtdIPiet34Av" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why build a real-code clickable MVP instead of static Figma screens?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Investors and early enterprise design partners immediately spot dead Figma hotspots. Our 48-hour sprint delivers a live URL where users type inputs, filter real data, trigger simulated or real AI workflows, and export reports—plus your engineers inherit clean production UI code." }
+          },
+          {
+            "@type": "Question",
+            "name": "What do I need to provide to start the 48-hour sprint?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Just a 1-page Notion doc, Loom voice note, rough napkin sketch, or existing deck. We send a 15-minute live direction preview first and ship the complete clickable repository + 1080p demo MP4 within 48 hours." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #090b10; --surface: #11151f; --surface-2: #171d2b;
+      --border: rgba(255,255,255,0.09); --text: #f3f6fc; --muted: #94a3b8;
+      --accent: #3b82f6; --emerald: #10b981; --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", sans-serif;
+      background: radial-gradient(circle at 22% 0%, rgba(16,185,129,0.13), transparent 42%),
+                  radial-gradient(circle at 80% 10%, rgba(59,130,246,0.14), transparent 38%), var(--bg);
+      color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+    header {
+      position: sticky; top: 0; z-index: 50; backdrop-filter: blur(16px);
+      background: rgba(9,11,16,0.84); border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 66px; gap: 14px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; }
+    .brand-badge {
+      width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(135deg, #10b981, #3b82f6);
+      display: grid; place-items: center; font-weight: 900; color: #fff; font-size: 15px;
+    }
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .lang-btn {
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      padding: 6px 12px; border-radius: 99px; font-size: 13px; cursor: pointer; font-weight: 600;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 20px; border-radius: 10px; font-weight: 700; font-size: 14px;
+      cursor: pointer; border: 1px solid transparent; transition: transform 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: linear-gradient(135deg, #2563eb, #3b82f6); color: #fff; box-shadow: 0 8px 24px rgba(59,130,246,0.3); }
+    .btn-emerald { background: linear-gradient(135deg, #059669, #10b981); color: #fff; box-shadow: 0 8px 24px rgba(16,185,129,0.28); }
+    .btn-ghost { background: var(--surface); border-color: var(--border); color: var(--text); }
+    .hero { padding: 64px 0 40px; text-align: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 99px;
+      font-size: 12px; font-weight: 700; background: rgba(16,185,129,0.14); color: #34d399;
+      border: 1px solid rgba(16,185,129,0.3); margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(30px, 4.8vw, 52px); line-height: 1.12; letter-spacing: -0.03em; max-width: 900px; margin: 0 auto 16px; font-weight: 850; }
+    .grad { background: linear-gradient(90deg, #34d399, #60a5fa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .sub { font-size: clamp(16px, 2vw, 18.5px); color: var(--muted); max-width: 740px; margin: 0 auto 28px; }
+    .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 30px; }
+    .section { padding: 48px 0; }
+    .sec-head { text-align: center; margin-bottom: 28px; }
+    .sec-head h2 { font-size: clamp(23px, 3.2vw, 34px); letter-spacing: -0.02em; margin-bottom: 8px; }
+    .sec-head p { color: var(--muted); font-size: 15px; max-width: 680px; margin: 0 auto; }
+
+    /* Interactive MVP Simulator */
+    .stage { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.45); }
+    .step-nav { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+    .step-btn {
+      flex: 1; min-width: 180px; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--muted); font-weight: 700; font-size: 13px; cursor: pointer; text-align: left;
+    }
+    .step-btn.active { border-color: var(--emerald); background: rgba(16,185,129,0.14); color: #fff; }
+    .sim-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 18px; }
+    .app-screen { background: #090e19; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 18px; }
+    .calc-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
+    .price-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 26px 22px; display: flex; flex-direction: column; justify-content: space-between; position: relative;
+    }
+    .price-card.featured {
+      border-color: #10b981; box-shadow: 0 0 0 1px #10b981, 0 24px 50px rgba(16,185,129,0.2);
+      background: linear-gradient(180deg, rgba(16,185,129,0.10), var(--surface) 38%);
+    }
+    .pop-tag {
+      position: absolute; top: -12px; right: 20px; background: linear-gradient(90deg, #059669, #3b82f6);
+      color: #fff; font-size: 11px; font-weight: 800; padding: 4px 12px; border-radius: 99px;
+    }
+    .tier-price { font-size: 36px; font-weight: 900; margin: 8px 0 4px; }
+    .tier-price span { font-size: 13px; font-weight: 500; color: var(--muted); }
+    .check-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin: 14px 0; font-size: 13.5px; }
+    .check-list li::before { content: "✓ "; color: #34d399; font-weight: 800; }
+    footer { border-top: 1px solid var(--border); padding: 34px 0; margin-top: 40px; color: var(--muted); font-size: 13px; text-align: center; }
+    [data-zh] { display: none; }
+    body.zh [data-en] { display: none; }
+    body.zh [data-zh] { display: inline; }
+    body.zh div[data-zh], body.zh p[data-zh], body.zh h1[data-zh], body.zh h2[data-zh], body.zh ul[data-zh] { display: block; }
+    body.zh div[data-en], body.zh p[data-en], body.zh h1[data-en], body.zh h2[data-en], body.zh ul[data-en] { display: none; }
+    @media (max-width: 860px) { .sim-grid, .pricing-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="/" class="brand">
+        <span class="brand-badge">M</span>
+        <span>Meloza Studio <small style="color:var(--muted);font-weight:600;">/ 48h MVP Sprint</small></span>
+      </a>
+      <div class="nav-actions">
+        <a href="/demos/investor-ai-copilot-mvp-sample.html" class="btn btn-ghost" style="padding:7px 13px;font-size:12.5px;">
+          <span data-en>Interactive MVP Demo ↗</span><span data-zh>全屏路演样片 ↗</span>
+        </a>
+        <button class="lang-btn" onclick="document.body.classList.toggle('zh')">中文 / EN</button>
+        <a href="https://www.creem.io/product/prod_3EP4IaeqGK5Tavym5pYD87" target="_blank" rel="noopener" class="btn btn-emerald" style="padding:8px 14px;font-size:13px;">
+          <span data-en>Start 48h MVP ($299) →</span><span data-zh>锁单 48h 原型 ($299) →</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="pill">
+        <span data-en>🚀 INVESTOR &amp; YC DEMO READY · REAL INTERACTIVE CODE · 48-HOUR TURNAROUND</span>
+        <span data-zh>🚀 融资路演 &amp; 种子客户验证利器 · 真实可交互代码（非死板线框图）· 48小时极速交付</span>
+      </div>
+      <h1 data-en>Turn Your Idea Into a <span class="grad">Clickable Real-Code MVP</span> Before Your Next Pitch</h1>
+      <h1 data-zh>48 小时把产品构想变成投资人可亲手操作的 <span class="grad">高保真可交互 MVP</span></h1>
+      <p class="sub" data-en>Stop pitching static slides or paying dev shops $12,000 and waiting 6 weeks. We build a live, data-driven Web MVP or Chrome Extension with real interactive flows, 1080p demo video, and full source repo for a flat $299.</p>
+      <p class="sub" data-zh>告别没人信的静态 PPT 截图与动辄数万元的外包排期。只需 $299 一口价，48 小时交付带真实数据联动的多页面 Web 应用原型、1080p 演示视频及全套干净源码。</p>
+      <div class="hero-cta">
+        <a href="https://www.creem.io/product/prod_3EP4IaeqGK5Tavym5pYD87" target="_blank" rel="noopener" class="btn btn-emerald">
+          <span data-en>Book 48h Clickable MVP ($299) →</span>
+          <span data-zh>立即锁单 $299 可交互 MVP →</span>
+        </a>
+        <a href="https://www.creem.io/product/prod_4p3qtLQiE2DtdIPiet34Av" target="_blank" rel="noopener" class="btn btn-primary">
+          <span data-en>Full MVP + Pitch Deck + Videos ($499) →</span>
+          <span data-zh>MVP + 15页融资BP + 双视频全案 ($499) →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="sec-head">
+        <h2 data-en>Try What Your Investors Experience: Live 3-State Product Flow</h2>
+        <h2 data-zh>现场体验投资人视角：三步真实交互状态联动</h2>
+        <p data-en>Click each stage below or open the full-screen AI Contract Copilot sample to feel the difference between static mocks and live code.</p>
+        <p data-zh>点击下方三个业务阶段，直观感受「真实代码级原型」与普通静态设计图的路演转化差距。</p>
+      </div>
+
+      <div class="stage">
+        <div class="step-nav">
+          <button class="step-btn active" onclick="setStep(0)">01 · Live Input &amp; File Dropzone</button>
+          <button class="step-btn" onclick="setStep(1)">02 · Real-Time Risk Scoring &amp; Diff</button>
+          <button class="step-btn" onclick="setStep(2)">03 · Board PDF Export &amp; Paywall</button>
+        </div>
+
+        <div class="sim-grid">
+          <div class="app-screen" id="screenPane"></div>
+          <div class="calc-box">
+            <div>
+              <div style="font-size:12px;font-weight:800;color:#93c5fd;margin-bottom:8px;">SPRINT BUDGET &amp; TIMELINE CALCULATOR</div>
+              <label style="font-size:13px;color:var(--muted);display:flex;justify-content:space-between;">
+                <span>Core Product Screens:</span>
+                <strong id="scrCnt" style="color:#fff;">5 screens</strong>
+              </label>
+              <input type="range" min="3" max="12" value="5" style="width:100%;margin:10px 0 16px;" oninput="updCalc(this.value)" />
+              <div style="background:#0a0f1a;border:1px solid rgba(239,68,68,0.28);padding:12px;border-radius:10px;margin-bottom:10px;">
+                <div style="font-size:11px;color:#f87171;">Traditional Dev Agency Quote</div>
+                <div id="agencyCost" style="font-size:20px;font-weight:800;color:#fca5a5;">$9,500 · 5 weeks</div>
+              </div>
+              <div style="background:#0a1915;border:1px solid rgba(16,185,129,0.38);padding:12px;border-radius:10px;">
+                <div style="font-size:11px;color:#34d399;">Meloza Turnkey Sprint</div>
+                <div id="melozaCost" style="font-size:22px;font-weight:900;color:#34d399;">$299 flat · 48 hours</div>
+              </div>
+            </div>
+            <a href="/demos/investor-ai-copilot-mvp-sample.html" class="btn btn-ghost" style="width:100%;margin-top:14px;">Launch Full-Screen Sample App ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="packages" class="section">
+      <div class="sec-head">
+        <h2 data-en>Choose Your Fixed-Price Founder Sprint</h2>
+        <h2 data-zh>选择适合当前阶段的创始人加速包</h2>
+      </div>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div>
+            <div style="font-size:18px;font-weight:800;">Validation Page / Pitch Deck</div>
+            <div class="tier-price">$149 <span>24h delivery</span></div>
+            <ul class="check-list">
+              <li>High-converting waitlist/pre-order landing page OR 15-slide editable `.pptx` investor deck</li>
+              <li>Mobile responsive + analytics &amp; payment button ready</li>
+              <li>2 revision rounds + 100% full ownership</li>
+            </ul>
+          </div>
+          <a class="btn btn-ghost" style="width:100%;margin-top:14px;" href="https://www.creem.io/product/prod_3Yiswr2Jp8IgImhwfdWFLi" target="_blank" rel="noopener">Order $149 Validation Pack →</a>
+        </div>
+
+        <div class="price-card featured">
+          <div class="pop-tag">FOUNDER FAVORITE · 48H</div>
+          <div>
+            <div style="font-size:18px;font-weight:800;">Clickable MVP Prototype Kit</div>
+            <div class="tier-price">$299 <span>48h delivery</span></div>
+            <ul class="check-list">
+              <li>Multi-screen clickable HTML/React/TS app prototype or Chrome Extension</li>
+              <li>Interactive forms, live filtering, charts &amp; realistic domain dataset</li>
+              <li>30-second 1080p HD walkthrough MP4 for cold emails &amp; investor updates</li>
+              <li>Deploy-ready repository (Cloudflare Pages / Vercel / GitHub Pages)</li>
+            </ul>
+          </div>
+          <a class="btn btn-emerald" style="width:100%;margin-top:14px;" href="https://www.creem.io/product/prod_3EP4IaeqGK5Tavym5pYD87" target="_blank" rel="noopener">Order $299 Clickable MVP →</a>
+        </div>
+
+        <div class="price-card">
+          <div>
+            <div style="font-size:18px;font-weight:800;">Full-Stack Seed Fundraising Bundle</div>
+            <div class="tier-price">$499 <span>72h delivery</span></div>
+            <ul class="check-list">
+              <li>Everything in the $299 Clickable MVP Prototype Kit</li>
+              <li>Dedicated marketing website + Stripe/Creem checkout integration</li>
+              <li>15-slide McKinsey-grade investor `.pptx` pitch deck</li>
+              <li>16:9 Web/ProductHunt + 9:16 social launch videos</li>
+            </ul>
+          </div>
+          <a class="btn btn-primary" style="width:100%;margin-top:14px;" href="https://www.creem.io/product/prod_4p3qtLQiE2DtdIPiet34Av" target="_blank" rel="noopener">Order $499 Full Seed Bundle →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div style="margin-bottom:8px;"><strong>Meloza Studio</strong> · 24-72h Productized Web, MVP &amp; MCP Engineering</div>
+      <div style="display:flex;justify-content:center;gap:18px;flex-wrap:wrap;">
+        <a href="/">Studio Home</a>
+        <a href="/custom-mcp-server-development.html">48h Custom MCP Development</a>
+        <a href="/demos/investor-ai-copilot-mvp-sample.html">Investor MVP Demo</a>
+        <a href="/terms.html">Terms &amp; Refund</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="mailto:support@meloza.app">support@meloza.app</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const STEPS = [
+      `<div style="font-size:12px;color:#34d399;font-weight:800;">LIVE STATE 1 · INTERACTIVE UPLOAD &amp; PARSING</div>
+       <h3 style="margin:8px 0;font-size:18px;">MSA_Enterprise_Vendor_2026.pdf (42 pages)</h3>
+       <p style="font-size:13.5px;color:#94a3b8;margin-bottom:14px;">Investors can switch sample contracts, type custom indemnity caps, and trigger instant clause extraction without hitting dead placeholder images.</p>
+       <div style="background:#131c2e;padding:12px;border-radius:8px;font-size:12.5px;border-left:3px solid #3b82f6;">✓ Parsed 68 obligations, 4 uncapped liability clauses &amp; 2 auto-renewal traps in 420ms.</div>`,
+      `<div style="font-size:12px;color:#f59e0b;font-weight:800;">LIVE STATE 2 · REDLINE DIFF &amp; SCORING</div>
+       <h3 style="margin:8px 0;font-size:18px;">Clause 9.2 Limitation of Liability — Risk Score: 92/100</h3>
+       <div style="background:#241317;padding:10px;border-radius:8px;font-size:12.5px;color:#fca5a5;margin-bottom:8px;">− Original: Vendor liability shall be unlimited for indirect data delays.</div>
+       <div style="background:#0f241d;padding:10px;border-radius:8px;font-size:12.5px;color:#6ee7b7;">+ AI Counter-Proposal: Capped at 12 months of preceding SaaS fees ($48,000).</div>`,
+      `<div style="font-size:12px;color:#60a5fa;font-weight:800;">LIVE STATE 3 · MONETIZATION &amp; EXPORT LOOP</div>
+       <h3 style="margin:8px 0;font-size:18px;">1-Click Redlined DOCX Export + Team Seat Upgrade</h3>
+       <p style="font-size:13.5px;color:#94a3b8;margin-bottom:12px;">Demonstrates clear B2B willingness-to-pay during live partner demos with wired Creem/Stripe checkout triggers.</p>
+       <div style="display:flex;gap:10px;flex-wrap:wrap;"><span style="background:#1e293b;padding:6px 12px;border-radius:6px;font-size:12px;">Conversion Rate: 14.8%</span><span style="background:#1e293b;padding:6px 12px;border-radius:6px;font-size:12px;">ACV: $4,800/yr</span></div>`
+    ];
+    function setStep(i) {
+      document.querySelectorAll('.step-btn').forEach((b, idx) => b.classList.toggle('active', idx === i));
+      document.getElementById('screenPane').innerHTML = STEPS[i];
+    }
+    function updCalc(v) {
+      const n = Number(v);
+      document.getElementById('scrCnt').textContent = n + " screens";
+      document.getElementById('agencyCost').textContent = "$" + (n * 1900).toLocaleString() + " · " + Math.max(3, Math.round(n * 0.9)) + " weeks";
+      document.getElementById('melozaCost').textContent = n <= 7 ? "$299 flat · 48 hours" : "$499 Full Bundle · 72 hours";
+    }
+    if (location.search.includes('lang=zh') || (navigator.language && navigator.language.toLowerCase().startsWith('zh') && !location.search.includes('lang=en'))) {
+      document.body.classList.add('zh');
+    }
+    setStep(0);
+  </script>
+  <script data-meloza-analytics="studio">(function(){try{if(location.protocol!=='https:'||navigator.webdriver||/bot|crawl|spider|slurp|headless|lighthouse|pagespeed|gtmetrix|pingdom|curl|wget|python/i.test(navigator.userAgent||''))return;var s='studio',d=new Date(Date.now()+288e5).toISOString().slice(0,10).replace(/-/g,'_'),b='https://abacus.jasoncameron.dev/hit/meloza_analytics_9f4c2e8a/';fetch(b+'pv_'+s+'_'+d,{mode:'cors',keepalive:true}).catch(function(){});fetch(b+'tot_'+s,{mode:'cors',keepalive:true}).catch(function(){});var k='_mz_uv_'+s+'_'+d;if(!localStorage.getItem(k)){localStorage.setItem(k,'1');fetch(b+'uv_'+s+'_'+d,{mode:'cors',keepalive:true}).catch(function(){});}}catch(e){}})();</script>
+</body>
+</html>
