@@ -2,6 +2,8 @@
 > 24-48h Turnkey Digital Engineering & Executive Design Bundles (Free 15-Minute Custom Preview Before Payment).
 
 ## Specialized High-Intent Sprints
+- 24h SaaS & AI Startup Landing Page Redesign ($149 Fixed, Clean HTML/Tailwind/React, 100 Lighthouse): https://studio.meloza.app/saas-landing-page-redesign-24h.html
+- 48h Custom Chrome & Firefox Extension Development (Manifest V3, AI Side Panel, Shadow DOM): https://studio.meloza.app/custom-chrome-extension-development-48h.html
 - 48h Custom MCP Server Development (Streamable HTTP, OAuth 2.1, TypeScript/Python): https://studio.meloza.app/custom-mcp-server-development.html
 - 48h Clickable Real-Code MVP Prototype Sprint for Founders & Seed Pitches: https://studio.meloza.app/clickable-mvp-prototype-sprint.html
 
@@ -11,6 +13,8 @@
 - $499 Full-Stack Launch, Consulting Pitch Deck (.pptx) & Promo Video Bundle: https://www.creem.io/product/prod_4p3qtLQiE2DtdIPiet34Av
 
 ## Live Interactive Samples
+- https://studio.meloza.app/demos/ai-devtools-pricing-landing-sample.html
+- https://studio.meloza.app/demos/b2b-crm-ai-sidepanel-extension-sample.html
 - https://studio.meloza.app/demos/enterprise-mcp-gateway-sample.html
 - https://studio.meloza.app/demos/investor-ai-copilot-mvp-sample.html
 - https://studio.meloza.app/demos/b2b-ai-saas-revamp.html

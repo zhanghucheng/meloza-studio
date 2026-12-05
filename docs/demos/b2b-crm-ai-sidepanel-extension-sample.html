@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Sample — B2B CRM AI Side Panel Chrome Extension (Manifest V3) | Meloza Studio</title>
+  <meta name="description" content="Interactive full-screen sample of a custom Manifest V3 Chrome &amp; Firefox Side Panel extension: Shadow-DOM prospect extraction, AI outreach drafting &amp; 1-click CRM sync ($299 / 48h)." />
+  <link rel="canonical" href="https://studio.meloza.app/demos/b2b-crm-ai-sidepanel-extension-sample.html" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; background: #070a12; color: #f8fafc; line-height: 1.5; }
+    .banner {
+      position: sticky; top: 0; z-index: 40;
+      background: linear-gradient(90deg, #4f46e5, #059669); color: #fff; padding: 10px 18px;
+      font-size: 13px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    }
+    .banner a { background: #fff; color: #0f172a; padding: 5px 13px; border-radius: 99px; font-weight: 800; text-decoration: none; font-size: 12px; }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 28px 18px 56px; }
+    .browser-shell { border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; overflow: hidden; background: #0f1626; box-shadow: 0 28px 70px rgba(0,0,0,0.6); }
+    .chrome-bar { background: #182136; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.09); }
+    .dots { display: flex; gap: 6px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: #475569; }
+    .url-bar { flex: 1; max-width: 560px; background: #0b101d; border: 1px solid rgba(255,255,255,0.08); border-radius: 99px; padding: 5px 14px; font-size: 12px; color: #94a3b8; }
+    .viewport { display: grid; grid-template-columns: 1fr 370px; min-height: 510px; }
+    .host-page { background: #f8fafc; color: #0f172a; padding: 24px; }
+    .lead-card {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 16px;
+      margin-bottom: 12px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .lead-card.active { border-color: #4f46e5; box-shadow: 0 0 0 2px rgba(79,70,229,0.18); }
+    .inject-pill { background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 99px; white-space: nowrap; }
+    .sidepanel { background: #0b1120; color: #f8fafc; border-left: 1px solid rgba(255,255,255,0.12); padding: 18px; display: flex; flex-direction: column; justify-content: space-between; }
+    .sp-box { background: #131c31; border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 12px; margin-top: 10px; font-size: 12.5px; }
+    .tone-row { display: flex; gap: 6px; margin-top: 10px; }
+    .tone-btn { flex: 1; padding: 6px; border-radius: 7px; border: 1px solid rgba(255,255,255,0.1); background: #17223b; color: #cbd5e1; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+    .tone-btn.active { background: #4f46e5; color: #fff; border-color: #6366f1; }
+    .sync-btn { width: 100%; margin-top: 12px; padding: 10px; border-radius: 9px; border: none; background: linear-gradient(135deg, #059669, #10b981); color: #fff; font-weight: 800; font-size: 13px; cursor: pointer; }
+    @media (max-width: 860px) { .viewport { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    <span>⚡ <strong>Meloza Studio Live Sample (#EXT-09)</strong> — Manifest V3 Chrome &amp; Firefox Side Panel + Shadow-DOM Enricher.</span>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a href="/custom-chrome-extension-development-48h.html" style="background:rgba(255,255,255,0.18);color:#fff;">View MV3 Sprint Spec</a>
+      <a href="https://www.creem.io/product/prod_3EP4IaeqGK5Tavym5pYD87" target="_blank" rel="noopener">Order Custom MV3 Extension ($299) →</a>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="browser-shell">
+      <div class="chrome-bar">
+        <div class="dots"><span class="dot" style="background:#ef4444;"></span><span class="dot" style="background:#f59e0b;"></span><span class="dot" style="background:#10b981;"></span></div>
+        <div class="url-bar">🔒 https://app.prospectdirectory.io/accounts/enterprise-ai — Active Tab (`activeTab` scoped)</div>
+        <span style="font-size:11.5px;background:#4f46e5;padding:4px 10px;border-radius:99px;font-weight:700;">🧩 DealPilot MV3 Open</span>
+      </div>
+
+      <div class="viewport">
+        <div class="host-page">
+          <div style="font-size:12px;font-weight:700;color:#64748b;margin-bottom:4px;">HOST WEB APPLICATION (CLICK ANY ACCOUNT ROW TO TRIGGER CONTENT SCRIPT)</div>
+          <h1 style="font-size:20px;margin-bottom:16px;">Target Enterprise Accounts · Q4 Buying Signals</h1>
+
+          <div class="lead-card active" onclick="pickLead(0, this)">
+            <div>
+              <div style="font-weight:800;font-size:15px;"> Elena Rostova — VP Engineering @ FinStack AI</div>
+              <div style="font-size:12.5px;color:#475569;">Series B ($38M) · Hiring 4 MCP &amp; Platform Engineers · Stack: Postgres, Stripe, Cursor</div>
+            </div>
+            <span class="inject-pill">⚡ Shadow-DOM Enriched</span>
+          </div>
+
+          <div class="lead-card" onclick="pickLead(1, this)">
+            <div>
+              <div style="font-weight:800;font-size:15px;"> Marcus Vance — Head of RevOps @ Northstar Logistics</div>
+              <div style="font-size:12.5px;color:#475569;">420 Employees · Migrating off legacy Salesforce plugins · Stack: HubSpot, Snowflake</div>
+            </div>
+            <span class="inject-pill">⚡ Shadow-DOM Enriched</span>
+          </div>
+
+          <div class="lead-card" onclick="pickLead(2, this)">
+            <div>
+              <div style="font-weight:800;font-size:15px;"> Priya Nair — Founder @ ClauseMetric Legal</div>
+              <div style="font-size:12.5px;color:#475569;">YC W26 · Launching self-serve tier next week · Needs SOC2 redaction workflow</div>
+            </div>
+            <span class="inject-pill">⚡ Shadow-DOM Enriched</span>
+          </div>
+        </div>
+
+        <aside class="sidepanel">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong style="font-size:14px;">🧩 DealPilot Side Panel</strong>
+              <span style="font-size:11px;color:#34d399;font-weight:700;">MV3 Service Worker</span>
+            </div>
+
+            <div class="sp-box">
+              <div style="font-size:11px;color:#94a3b8;">PARSED DOM ENTITY</div>
+              <div id="spName" style="font-weight:800;font-size:14px;margin-top:2px;"></div>
+              <div id="spSignal" style="font-size:12px;color:#6ee7b7;margin-top:4px;"></div>
+            </div>
+
+            <div class="tone-row">
+              <button class="tone-btn active" onclick="setTone(0, this)">Technical</button>
+              <button class="tone-btn" onclick="setTone(1, this)">ROI Direct</button>
+            </div>
+
+            <div class="sp-box" style="min-height:145px;">
+              <div style="font-size:11px;color:#a5b4fc;margin-bottom:4px;">STREAMED PERSONALIZED OPENER</div>
+              <div id="spDraft" style="color:#e2e8f0;font-size:12.5px;line-height:1.55;"></div>
+            </div>
+          </div>
+
+          <div>
+            <button class="sync-btn" id="syncBtn" onclick="syncCrm()">↑ Push Enriched Lead + Draft to HubSpot</button>
+            <div id="syncStatus" style="font-size:11.5px;color:#94a3b8;text-align:center;margin-top:8px;">Zero `<all_urls>` warning · Isolated CSS</div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const LEADS = [
+      {
+        name: "Elena Rostova · FinStack AI (Series B)",
+        signal: "Intent Score 94/100 · Active MCP Server job reqs",
+        drafts: [
+          "Saw FinStack is scaling internal Cursor/MCP tooling across 4 new platform roles — we ship OAuth 2.1 Streamable HTTP gateways with row-level Postgres masking in 48h.",
+          "Helping Series B fintech teams cut internal AI connector build time from 3 weeks to 48 hours without exposing raw customer PII."
+        ]
+      },
+      {
+        name: "Marcus Vance · Northstar Logistics",
+        signal: "Intent Score 89/100 · HubSpot + Snowflake RevOps",
+        drafts: [
+          "Noticed Northstar consolidated onto HubSpot + Snowflake — our lightweight MV3 rep sidepanel syncs carrier quotes directly from any browser tab with idempotent webhooks.",
+          "Eliminating 6+ hrs/rep/week of manual copy-paste between freight portals and HubSpot deals via a single-click Chrome Side Panel."
+        ]
+      },
+      {
+        name: "Priya Nair · ClauseMetric Legal (YC W26)",
+        signal: "Intent Score 92/100 · Upcoming self-serve launch",
+        drafts: [
+          "Congrats on the upcoming ClauseMetric self-serve tier — happy to share a 15-min live interactive redline sandbox preview tailored to your homepage.",
+          "Founders adding an interactive zero-login contract sandbox above the fold typically lift trial signups 2.8x during launch week."
+        ]
+      }
+    ];
+    let lIdx = 0, tIdx = 0;
+    function pickLead(i, el) {
+      lIdx = i;
+      document.querySelectorAll('.lead-card').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      renderPanel();
+    }
+    function setTone(t, el) {
+      tIdx = t;
+      document.querySelectorAll('.tone-btn').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+      renderPanel();
+    }
+    function renderPanel() {
+      const l = LEADS[lIdx];
+      document.getElementById('spName').textContent = l.name;
+      document.getElementById('spSignal').textContent = l.signal;
+      document.getElementById('spDraft').textContent = l.drafts[tIdx];
+      document.getElementById('syncStatus').textContent = "Ready · Webhook idempotency key generated";
+    }
+    function syncCrm() {
+      const btn = document.getElementById('syncBtn');
+      btn.textContent = "✓ Synced to HubSpot Deal #HS-9482 (21ms)";
+      document.getElementById('syncStatus').textContent = "Background worker POST 200 OK · Token stored in chrome.storage.session";
+      setTimeout(() => { btn.textContent = "↑ Push Enriched Lead + Draft to HubSpot"; }, 1800);
+    }
+    renderPanel();
+  </script>
+  <script data-meloza-analytics="studio">(function(){try{if(location.protocol!=='https:'||navigator.webdriver||/bot|crawl|spider|slurp|headless|lighthouse|pagespeed|gtmetrix|pingdom|curl|wget|python/i.test(navigator.userAgent||''))return;var s='studio',d=new Date(Date.now()+288e5).toISOString().slice(0,10).replace(/-/g,'_'),b='https://abacus.jasoncameron.dev/hit/meloza_analytics_9f4c2e8a/';fetch(b+'pv_'+s+'_'+d,{mode:'cors',keepalive:true}).catch(function(){});fetch(b+'tot_'+s,{mode:'cors',keepalive:true}).catch(function(){});var k='_mz_uv_'+s+'_'+d;if(!localStorage.getItem(k)){localStorage.setItem(k,'1');fetch(b+'uv_'+s+'_'+d,{mode:'cors',keepalive:true}).catch(function(){});}}catch(e){}})();</script>
+</body>
+</html>

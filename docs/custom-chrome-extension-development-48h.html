@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Custom Chrome Extension Development in 48h ($299 Fixed) — Manifest V3 &amp; AI Side Panel | Meloza Studio</title>
+  <meta name="description" content="Fixed-price $299 custom Chrome &amp; Firefox browser extension development in 48 hours. Manifest V3 AI side panels, LinkedIn/CRM DOM overlays, store-compliant permissions &amp; 100% source code ownership." />
+  <link rel="canonical" href="https://studio.meloza.app/custom-chrome-extension-development-48h.html" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "name": "48-Hour Custom Chrome & Firefox Extension (Manifest V3) Development Sprint",
+        "provider": { "@type": "Organization", "name": "Meloza Studio", "url": "https://studio.meloza.app/" },
+        "url": "https://studio.meloza.app/custom-chrome-extension-development-48h.html",
+        "description": "Turnkey Manifest V3 browser extension engineering for Chrome, Edge, Brave, and Firefox: AI Side Panel copilots, Shadow-DOM overlays, CRM/DOM data extraction, minimal store-approved permissions, and full IP ownership.",
+        "offers": [
+          { "@type": "Offer", "name": "Extension UI/UX Popup & Chrome Store Listing Pack", "price": "149.00", "priceCurrency": "USD", "url": "https://www.creem.io/product/prod_3Yiswr2Jp8IgImhwfdWFLi" },
+          { "@type": "Offer", "name": "Custom Manifest V3 Chrome & Firefox Extension Source Kit (48h)", "price": "299.00", "priceCurrency": "USD", "url": "https://www.creem.io/product/prod_3EP4IaeqGK5Tavym5pYD87" },
+          { "@type": "Offer", "name": "Full Extension SaaS Bundle: MV3 Client + Landing Page + Pitch Deck + Videos", "price": "499.00", "priceCurrency": "USD", "url": "https://www.creem.io/product/prod_4p3qtLQiE2DtdIPiet34Av" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Will the custom extension pass Chrome Web Store Manifest V3 review?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. We architect every extension strictly around Manifest V3 service workers, isolated Shadow-DOM content scripts, zero remote code execution, and least-privilege activeTab/sidePanel permissions—complete with ready-to-paste Chrome Web Store privacy justifications." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the $299 kit support both Chrome/Edge and Firefox?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. We package clean cross-browser builds supporting Chromium (Chrome, Edge, Brave, Arc) and Firefox Gecko MV3 out of the same zero-bloat codebase." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can you integrate OpenAI/Claude streaming, Stripe/Creem licensing, or our SaaS API?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Background service workers securely proxy authenticated SSE streams, OAuth tokens, or license-key activation checks without exposing secrets to page scripts." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #090b10; --surface: #11151f; --surface-2: #171d2b;
+      --border: rgba(255,255,255,0.09); --text: #f3f6fc; --muted: #94a3b8;
+      --accent: #6366f1; --blue: #3b82f6; --emerald: #10b981; --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", sans-serif;
+      background: radial-gradient(circle at 20% 0%, rgba(99,102,241,0.16), transparent 40%),
+                  radial-gradient(circle at 82% 8%, rgba(16,185,129,0.11), transparent 36%), var(--bg);
+      color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+    header {
+      position: sticky; top: 0; z-index: 50; backdrop-filter: blur(16px);
+      background: rgba(9,11,16,0.84); border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 66px; gap: 14px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; }
+    .brand-badge {
+      width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(135deg, #6366f1, #10b981);
+      display: grid; place-items: center; font-weight: 900; color: #fff; font-size: 15px;
+    }
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .lang-btn {
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      padding: 6px 12px; border-radius: 99px; font-size: 13px; cursor: pointer; font-weight: 600;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 20px; border-radius: 10px; font-weight: 700; font-size: 14px;
+      cursor: pointer; border: 1px solid transparent; transition: transform 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: linear-gradient(135deg, #4f46e5, #3b82f6); color: #fff; box-shadow: 0 8px 24px rgba(79,70,229,0.32); }
+    .btn-emerald { background: linear-gradient(135deg, #059669, #10b981); color: #fff; box-shadow: 0 8px 24px rgba(16,185,129,0.26); }
+    .btn-ghost { background: var(--surface); border-color: var(--border); color: var(--text); }
+    .hero { padding: 64px 0 42px; text-align: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 99px;
+      font-size: 12px; font-weight: 700; background: rgba(99,102,241,0.16); color: #a5b4fc;
+      border: 1px solid rgba(99,102,241,0.34); margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(30px, 4.8vw, 52px); line-height: 1.12; letter-spacing: -0.03em; max-width: 920px; margin: 0 auto 16px; font-weight: 850; }
+    .grad { background: linear-gradient(90deg, #818cf8, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .sub { font-size: clamp(16px, 2vw, 18.5px); color: var(--muted); max-width: 760px; margin: 0 auto 28px; }
+    .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 34px; }
+    .section { padding: 48px 0; }
+    .sec-head { text-align: center; margin-bottom: 28px; }
+    .sec-head h2 { font-size: clamp(23px, 3.2vw, 34px); letter-spacing: -0.02em; margin-bottom: 8px; }
+    .sec-head p { color: var(--muted); font-size: 15px; max-width: 690px; margin: 0 auto; }
+
+    .sandbox {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    }
+    .sandbox-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+    .tool-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tool-tab {
+      padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--muted); font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .tool-tab.active { background: rgba(99,102,241,0.22); color: #fff; border-color: var(--accent); }
+    .sandbox-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 18px; }
+    .code-box {
+      background: #070a11; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px;
+      padding: 16px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px;
+      color: #cbd5e1; overflow-x: auto; line-height: 1.55; white-space: pre-wrap;
+    }
+    .audit-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; }
+    .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+    .kpi-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+    .kpi-val { font-size: 20px; font-weight: 800; color: #34d399; margin-top: 2px; }
+
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
+    .price-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 26px 22px; display: flex; flex-direction: column; justify-content: space-between; position: relative;
+    }
+    .price-card.featured {
+      border-color: #6366f1; box-shadow: 0 0 0 1px #6366f1, 0 24px 50px rgba(99,102,241,0.22);
+      background: linear-gradient(180deg, rgba(79,70,229,0.12), var(--surface) 38%);
+    }
+    .pop-tag {
+      position: absolute; top: -12px; right: 20px; background: linear-gradient(90deg, #4f46e5, #10b981);
+      color: #fff; font-size: 11px; font-weight: 800; padding: 4px 12px; border-radius: 99px;
+    }
+    .tier-price { font-size: 36px; font-weight: 900; margin: 8px 0 4px; }
+    .tier-price span { font-size: 13px; font-weight: 500; color: var(--muted); }
+    .check-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin: 14px 0; font-size: 13.5px; }
+    .check-list li::before { content: "✓ "; color: #34d399; font-weight: 800; }
+    .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    .faq-item h3 { font-size: 15px; margin-bottom: 6px; color: #fff; }
+    .faq-item p { font-size: 13.5px; color: var(--muted); }
+    footer { border-top: 1px solid var(--border); padding: 34px 0; margin-top: 40px; color: var(--muted); font-size: 13px; text-align: center; }
+    [data-zh] { display: none; }
+    body.zh [data-en] { display: none; }
+    body.zh [data-zh] { display: inline; }
+    body.zh div[data-zh], body.zh p[data-zh], body.zh h1[data-zh], body.zh h2[data-zh], body.zh h3[data-zh], body.zh ul[data-zh] { display: block; }
+    body.zh div[data-en], body.zh p[data-en], body.zh h1[data-en], body.zh h2[data-en], body.zh h3[data-en], body.zh ul[data-en] { display: none; }
+    @media (max-width: 860px) { .sandbox-grid, .pricing-grid, .kpi-row, .faq-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="/" class="brand">
+        <span class="brand-badge">M</span>
+        <span>Meloza Studio <small style="color:var(--muted);font-weight:600;">/ MV3 Extensions</small></span>
+      </a>
+      <div class="nav-actions">
+        <a href="/demos/b2b-crm-ai-sidepanel-extension-sample.html" class="btn btn-ghost" style="padding:7px 13px;font-size:12.5px;">
+          <span data-en>Full-Screen SidePanel Demo ↗</span><span data-zh>全屏插件侧边栏样片 ↗</span>
+        </a>
+        <button class="lang-btn" onclick="document.body.classList.toggle('zh')">中文 / EN</button>
+        <a href="https://www.creem.io/product/prod_3EP4IaeqGK5Tavym5pYD87" target="_blank" rel="noopener" class="btn btn-primary" style="padding:8px 14px;font-size:13px;">
+          <span data-en>Lock 48h MV3 Sprint ($299) →</span><span data-zh>锁单 48h 插件定制 ($299) →</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="pill">
+        <span data-en>⚡ MANIFEST V3 CHROME &amp; FIREFOX ENGINEERING · SHADOW-DOM ISOLATED · 48H DELIVERY</span>
+        <span data-zh>⚡ Chrome / Edge / Firefox 浏览器插件定制 · Manifest V3 过审架构 · 48小时交付源码</span>
+      </div>
+      <h1 data-en>Ship Your Custom <span class="grad">Chrome &amp; Firefox Extension (MV3)</span> in 48 Hours for $299</h1>
+      <h1 data-zh>48 小时极速交付专属 <span class="grad">Chrome &amp; Firefox 商业级插件</span> 完整源码</h1>
+      <p class="sub" data-en>Whether you need an AI Side Panel copilot, a CRM / LinkedIn DOM lead enricher, or an internal workflow overlay — get a store-ready Manifest V3 codebase with Shadow-DOM CSS isolation, background SSE streaming, and 100% IP ownership for a flat $299.</p>
+      <p class="sub" data-zh>从 AI 侧边栏智能助手、跨境电商/CRM 网页数据采集浮层，到企业内部自动化填表助手——采用最新 Manifest V3 与 Shadow-DOM 样式隔离架构，$299 一口价买断双端源码与上架清单。</p>
+      <div class="hero-cta">
+        <a href="https://www.creem.io/product/prod_3EP4IaeqGK5Tavym5pYD87" target="_blank" rel="noopener" class="btn btn-primary">
+          <span data-en>Start 48h Extension Sprint ($299) →</span>
+          <span data-zh>立即预定 $299 浏览器插件源码包 →</span>
+        </a>
+        <a href="/demos/b2b-crm-ai-sidepanel-extension-sample.html" class="btn btn-ghost">
+          <span data-en>Launch Interactive SidePanel Sample →</span>
+          <span data-zh>体验全屏 AI 侧边栏插件真机样片 →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="sec-head">
+        <h2 data-en>Interactive Manifest V3 Architecture &amp; Store-Review Simulator</h2>
+        <h2 data-zh>Manifest V3 最小权限架构与商店过审模拟器</h2>
+        <p data-en>Over-broad host permissions delay Chrome Web Store reviews by weeks. Click a blueprint below to inspect how we engineer fast-approval MV3 bundles.</p>
+        <p data-zh>滥用 `<all_urls>` 权限会导致插件卡审数周。点击切换三大高频商业插件形态，查看我们交付的过审级配置架构。</p>
+      </div>
+
+      <div class="sandbox">
+        <div class="sandbox-top">
+          <div class="tool-tabs">
+            <button class="tool-tab active" onclick="selectExt(0)">1. AI Side Panel Copilot</button>
+            <button class="tool-tab" onclick="selectExt(1)">2. CRM / E-Com DOM Overlay</button>
+            <button class="tool-tab" onclick="selectExt(2)">3. QA / Support Bug-Repro Recorder</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:12.5px;">
+            <span style="color:var(--muted);">Target:</span>
+            <select id="browserTarget" onchange="renderExt()" style="background:var(--surface-2);color:#fff;border:1px solid var(--border);padding:6px 10px;border-radius:8px;font-weight:600;">
+              <option value="chrome">Chrome / Edge / Brave (MV3)</option>
+              <option value="firefox">Firefox AMO (Gecko MV3)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="sandbox-grid">
+          <div>
+            <div style="font-size:12px;font-weight:700;color:#a5b4fc;margin-bottom:8px;">Store-Compliant `manifest.json` Blueprint</div>
+            <pre class="code-box" id="manifestBox"></pre>
+          </div>
+          <div class="audit-card">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                <span style="font-size:12px;font-weight:800;color:#34d399;">✓ CHROME WEB STORE REVIEW AUDIT</span>
+                <span id="reviewEta" style="font-size:12px;background:rgba(16,185,129,0.16);color:#6ee7b7;padding:3px 9px;border-radius:99px;font-weight:700;">Est. Review: 24–72h</span>
+              </div>
+              <h3 id="archTitle" style="font-size:17px;margin-bottom:8px;"></h3>
+              <p id="archDesc" style="font-size:13.5px;color:var(--muted);margin-bottom:14px;"></p>
+              <ul class="check-list" id="archBullets" style="margin-top:8px;"></ul>
+            </div>
+            <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <span style="font-size:12px;color:var(--muted);">Want to test this exact interaction live?</span>
+              <a href="/demos/b2b-crm-ai-sidepanel-extension-sample.html" style="font-size:13px;font-weight:700;color:#818cf8;">Open SidePanel Simulator ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-row">
+          <div class="kpi-card">
+            <div style="font-size:11.5px;color:var(--muted);" data-en>Freelancer / Agency Savings</div>
+            <div style="font-size:11.5px;color:var(--muted);" data-zh>对比传统外包开发节省</div>
+            <div class="kpi-val">$3,500+ → $299 Flat</div>
+          </div>
+          <div class="kpi-card">
+            <div style="font-size:11.5px;color:var(--muted);" data-en>DOM CSS Conflict Risk</div>
+            <div style="font-size:11.5px;color:var(--muted);" data-zh>宿主网页样式污染率</div>
+            <div class="kpi-val">0% (Closed Shadow Root)</div>
+          </div>
+          <div class="kpi-card">
+            <div style="font-size:11.5px;color:var(--muted);" data-en>Cross-Browser Coverage</div>
+            <div style="font-size:11.5px;color:var(--muted);" data-zh>一次交付多内核兼容</div>
+            <div class="kpi-val" style="color:#f59e0b;">Chrome + Edge + Firefox</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <div class="sec-head">
+        <h2 data-en>Fixed-Price Browser Extension Packages</h2>
+        <h2 data-zh>一口价浏览器插件极速交付方案</h2>
+        <p data-en>Zero hourly surprises. Instant Creem checkout with tax invoice, or email support@meloza.app for a free 15-minute UI/manifest preview.</p>
+        <p data-zh>一口价买断全套无加密源码。支持 Creem 美元直付开具发票，或发邮件至 support@meloza.app 先看 15 分钟交互小样。</p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div>
+            <div style="font-size:18px;font-weight:800;" data-en>Extension UI &amp; Store Assets Pack</div>
+            <div style="font-size:18px;font-weight:800;" data-zh>插件交互 UI + 商店上架视觉包</div>
+            <div class="tier-price">$149 <span>one-time</span></div>
+            <ul class="check-list" data-en>
+              <li>Interactive Popup + Side Panel HTML/CSS/React UI source</li>
+              <li>Chrome Web Store 1280×800 promo tiles + least-privilege permission spec</li>
+              <li>Conversion landing page for your extension delivered in 24 hours</li>
+            </ul>
+            <ul class="check-list" data-zh>
+              <li>高颜值 Popup 弹窗 + Side Panel 侧边栏前端交互源码</li>
+              <li>Chrome 应用商店过审权限说明文案 + 1280×800 宣传海报图</li>
+              <li>配套插件独立下载引流落地页（24 小时交付）</li>
+            </ul>
+          </div>
+          <a class="btn btn-ghost" style="width:100%;margin-top:14px;" href="https://www.creem.io/product/prod_3Yiswr2Jp8IgImhwfdWFLi" target="_blank" rel="noopener">Order $149 UI &amp; Store Pack →</a>
+        </div>
+
+        <div class="price-card featured">
+          <div class="pop-tag">MOST POPULAR · 48H MV3 KIT</div>
+          <div>
+            <div style="font-size:18px;font-weight:800;" data-en>Custom MV3 Extension Source Kit</div>
+            <div style="font-size:18px;font-weight:800;" data-zh>定制 Chrome + Firefox 完整插件源码包</div>
+            <div class="tier-price">$299 <span>one-time</span></div>
+            <ul class="check-list" data-en>
+              <li>Complete Manifest V3 Chrome/Edge `.zip` + Firefox Gecko MV3 `.zip` &amp; source repo</li>
+              <li>Shadow-DOM content script overlay, `chrome.sidePanel`, &amp; background service worker</li>
+              <li>LLM streaming / SaaS webhook integration + license key or OAuth auth gate</li>
+              <li>Store justification sheet + 30-sec 1080p HD demo video (48h delivery)</li>
+            </ul>
+            <ul class="check-list" data-zh>
+              <li>完整可上架的 Chrome/Edge MV3 与 Firefox 双端插件源码及打包脚本</li>
+              <li>支持 Shadow-DOM 网页悬浮注入、原生侧边栏与后台 Service Worker 通信</li>
+              <li>打通大模型流式输出 / 业务 API 对接 / 激活码或账号鉴权闭环</li>
+              <li>附赠商店隐私审核填写指南 + 30秒高清实机演示视频（48小时交付）</li>
+            </ul>
+          </div>
+          <a class="btn btn-primary" style="width:100%;margin-top:14px;" href="https://www.creem.io/product/prod_3EP4IaeqGK5Tavym5pYD87" target="_blank" rel="noopener">Order $299 Custom Extension Kit →</a>
+        </div>
+
+        <div class="price-card">
+          <div>
+            <div style="font-size:18px;font-weight:800;" data-en>Extension SaaS + Site + Pitch Bundle</div>
+            <div style="font-size:18px;font-weight:800;" data-zh>插件商业化全栈 + 官网 + 路演全案</div>
+            <div class="tier-price">$499 <span>one-time</span></div>
+            <ul class="check-list" data-en>
+              <li>Everything in the $299 Custom MV3 Extension Source Kit</li>
+              <li>Marketing website + Stripe/Creem subscription &amp; license-key activation portal</li>
+              <li>15-slide consulting-grade investor/partner `.pptx` deck</li>
+              <li>16:9 Web/Product Hunt + 9:16 short-form launch videos (72h delivery)</li>
+            </ul>
+            <ul class="check-list" data-zh>
+              <li>包含 $299 档全部跨浏览器插件核心代码与后台服务</li>
+              <li>配套商业化营销官网 + Stripe/Creem 自动发卡/订阅激活门户</li>
+              <li>配套 15 页咨询级融资路演 / 渠道招商可编辑 `.pptx`</li>
+              <li>72 小时交付全套代码 + 横竖双尺寸首发宣传视频</li>
+            </ul>
+          </div>
+          <a class="btn btn-emerald" style="width:100%;margin-top:14px;" href="https://www.creem.io/product/prod_4p3qtLQiE2DtdIPiet34Av" target="_blank" rel="noopener">Order $499 Full Extension SaaS →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="faq-grid">
+        <div class="faq-item">
+          <h3 data-en>How do you keep host websites from breaking our injected UI?</h3>
+          <h3 data-zh>如何防止目标网站改版或复杂样式把插件界面挤乱？</h3>
+          <p data-en>Every in-page toolbar or badge is mounted inside an isolated Shadow DOM root with scoped tokens, and resilient ARIA/semantic selectors prevent brittle class-name breakage.</p>
+          <p data-zh>所有页内悬浮条均挂载在独立 Shadow DOM 容器内，彻底隔离宿主 CSS 污染，并采用语义化选择器提升抗改版稳定性。</p>
+        </div>
+        <div class="faq-item">
+          <h3 data-en>Have you shipped real MV3 extensions in production?</h3>
+          <h3 data-zh>团队有成熟的跨端 MV3 插件实战案例吗？</h3>
+          <p data-en>Yes — our own flagship StepCast ships synchronized Chromium MV3 and Firefox Gecko MV3 builds with main-world DevTools probes, offscreen canvas pipelines, and offline license verification.</p>
+          <p data-zh>有——我们自研旗舰产品 StepCast 即同步发行了 Chrome MV3 与 Firefox Gecko MV3 双端扩展（被 12万星 awesome-mac 收录）。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div style="margin-bottom:8px;"><strong>Meloza Studio</strong> · Custom MV3 Extensions, MCP Servers, 24h SaaS CRO &amp; Clickable MVPs</div>
+      <div style="display:flex;justify-content:center;gap:18px;flex-wrap:wrap;">
+        <a href="/">Studio Home</a>
+        <a href="/saas-landing-page-redesign-24h.html">24h SaaS Landing Redesign</a>
+        <a href="/custom-mcp-server-development.html">48h Custom MCP Server</a>
+        <a href="/clickable-mvp-prototype-sprint.html">48h Clickable MVP</a>
+        <a href="/demos/b2b-crm-ai-sidepanel-extension-sample.html">SidePanel Extension Demo</a>
+        <a href="mailto:support@meloza.app">support@meloza.app</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const BLUEPRINTS = [
+      {
+        title: "AI Side Panel Copilot (`activeTab` + `sidePanel`)",
+        desc: "Zero scary `<all_urls>` install warning. Reads page context only when the user clicks your icon or shortcut (`⌘Shift+K`), streaming structured AI actions in Chrome's native persistent Side Panel.",
+        eta: "Est. Store Review: 24–48h (Fast Track)",
+        perms: ["activeTab", "sidePanel", "storage"],
+        bullets: [
+          "Passes Chrome Web Store single-purpose & narrow-permission audit on first submission",
+          "Background service worker handles SSE token streaming & API auth safely",
+          "Persists across tab switches for multi-tab research, support replies, or contract review"
+        ]
+      },
+      {
+        title: "CRM / E-Commerce Shadow-DOM Overlay",
+        desc: "Injects clean enrichment badges and 1-click 'Sync to HubSpot / Notion / Airtable' buttons directly onto scoped SaaS or marketplace domains without leaking CSS.",
+        eta: "Est. Store Review: 2–4 Days (Scoped Hosts)",
+        perms: ["storage", "scripting"],
+        hosts: ["https://*.linkedin.com/*", "https://*.hubspot.com/*"],
+        bullets: [
+          "Scoped `host_permissions` limited strictly to target work domains",
+          "MutationObserver SPA navigation handler for React/Next.js host apps",
+          "Idempotent background webhook sync with automatic retry queue"
+        ]
+      },
+      {
+        title: "QA / Support Session & Console Diagnostics Capture",
+        desc: "Captures viewport screenshots, redacted HTTP >=400 network failures, and console stack traces into instant Markdown/Jira bug tickets.",
+        eta: "Est. Store Review: 24–72h (User-Invoked)",
+        perms: ["activeTab", "storage", "unlimitedStorage"],
+        bullets: [
+          "Automatic client-side masking for `input[type=password]`, Bearer tokens & emails",
+          "Dual-world bridge (`MAIN` probe + `ISOLATED` content script) with zero page lag",
+          "Exports self-contained HTML replay or pushes straight to Linear / GitHub Issues"
+        ]
+      }
+    ];
+    let extIdx = 0;
+    function selectExt(i) {
+      extIdx = i;
+      document.querySelectorAll('.tool-tab').forEach((b, idx) => b.classList.toggle('active', idx === i));
+      renderExt();
+    }
+    function renderExt() {
+      const b = BLUEPRINTS[extIdx];
+      const target = document.getElementById('browserTarget').value;
+      const manifest = {
+        manifest_version: 3,
+        name: "YourProduct Companion",
+        version: "1.0.0",
+        permissions: b.perms
+      };
+      if (b.hosts) manifest.host_permissions = b.hosts;
+      if (target === 'chrome') {
+        manifest.background = { service_worker: "background.js", type: "module" };
+        if (b.perms.includes("sidePanel")) manifest.side_panel = { default_path: "sidepanel.html" };
+      } else {
+        manifest.background = { scripts: ["background.js"], type: "module" };
+        manifest.browser_specific_settings = { gecko: { id: "extension@yourdomain.com", strict_min_version: "121.0" } };
+      }
+      document.getElementById('manifestBox').textContent = JSON.stringify(manifest, null, 2);
+      document.getElementById('archTitle').textContent = b.title;
+      document.getElementById('archDesc').textContent = b.desc;
+      document.getElementById('reviewEta').textContent = b.eta;
+      document.getElementById('archBullets').innerHTML = b.bullets.map(x => "<li>" + x + "</li>").join("");
+    }
+    if (location.search.includes('lang=zh') || (navigator.language && navigator.language.toLowerCase().startsWith('zh') && !location.search.includes('lang=en'))) {
+      document.body.classList.add('zh');
+    }
+    renderExt();
+  </script>
+  <script data-meloza-analytics="studio">(function(){try{if(location.protocol!=='https:'||navigator.webdriver||/bot|crawl|spider|slurp|headless|lighthouse|pagespeed|gtmetrix|pingdom|curl|wget|python/i.test(navigator.userAgent||''))return;var s='studio',d=new Date(Date.now()+288e5).toISOString().slice(0,10).replace(/-/g,'_'),b='https://abacus.jasoncameron.dev/hit/meloza_analytics_9f4c2e8a/';fetch(b+'pv_'+s+'_'+d,{mode:'cors',keepalive:true}).catch(function(){});fetch(b+'tot_'+s,{mode:'cors',keepalive:true}).catch(function(){});var k='_mz_uv_'+s+'_'+d;if(!localStorage.getItem(k)){localStorage.setItem(k,'1');fetch(b+'uv_'+s+'_'+d,{mode:'cors',keepalive:true}).catch(function(){});}}catch(e){}})();</script>
+</body>
+</html>

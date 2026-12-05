@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://studio.meloza.app/</loc></url>
+  <url><loc>https://studio.meloza.app/saas-landing-page-redesign-24h.html</loc></url>
+  <url><loc>https://studio.meloza.app/custom-chrome-extension-development-48h.html</loc></url>
   <url><loc>https://studio.meloza.app/custom-mcp-server-development.html</loc></url>
   <url><loc>https://studio.meloza.app/clickable-mvp-prototype-sprint.html</loc></url>
+  <url><loc>https://studio.meloza.app/demos/ai-devtools-pricing-landing-sample.html</loc></url>
+  <url><loc>https://studio.meloza.app/demos/b2b-crm-ai-sidepanel-extension-sample.html</loc></url>
   <url><loc>https://studio.meloza.app/demos/enterprise-mcp-gateway-sample.html</loc></url>
   <url><loc>https://studio.meloza.app/demos/investor-ai-copilot-mvp-sample.html</loc></url>
   <url><loc>https://studio.meloza.app/demos/b2b-ai-saas-revamp.html</loc></url>

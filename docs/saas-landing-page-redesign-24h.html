@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>24-Hour SaaS Landing Page Redesign Sprint ($149 Fixed) — Clean HTML/React &amp; CRO | Meloza Studio</title>
+  <meta name="description" content="Turn your leaky SaaS or AI startup homepage into a 100-Lighthouse, high-converting landing page in 24 hours for a flat $149. Interactive pricing calculators, JSON-LD SEO schema &amp; 100% source ownership." />
+  <link rel="canonical" href="https://studio.meloza.app/saas-landing-page-redesign-24h.html" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "name": "24-Hour B2B SaaS & AI Startup Landing Page Redesign Sprint",
+        "provider": { "@type": "Organization", "name": "Meloza Studio", "url": "https://studio.meloza.app/" },
+        "url": "https://studio.meloza.app/saas-landing-page-redesign-24h.html",
+        "description": "Fixed-price 24-hour SaaS landing page redesign delivering conversion-engineered hero copy, interactive ROI/pricing widgets, 100/100 Core Web Vitals, JSON-LD SEO schema, and zero-lock-in HTML/Tailwind/React source code.",
+        "offers": [
+          { "@type": "Offer", "name": "24h High-Converting SaaS Landing Page Source Pack", "price": "149.00", "priceCurrency": "USD", "url": "https://www.creem.io/product/prod_3Yiswr2Jp8IgImhwfdWFLi" },
+          { "@type": "Offer", "name": "Landing Page + Interactive Product Sandbox & ROI Calculator Kit", "price": "299.00", "priceCurrency": "USD", "url": "https://www.creem.io/product/prod_3EP4IaeqGK5Tavym5pYD87" },
+          { "@type": "Offer", "name": "Full SaaS Relaunch: Multi-Page Site + Pitch Deck + Launch Videos", "price": "499.00", "priceCurrency": "USD", "url": "https://www.creem.io/product/prod_4p3qtLQiE2DtdIPiet34Av" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What tech stack do you deliver for the $149 SaaS landing page redesign?",
+            "acceptedAnswer": { "@type": "Answer", "text": "You choose zero-dependency semantic HTML5/CSS/JS (instant deploy on Cloudflare Pages, Vercel, or GitHub Pages with $0/mo hosting) or clean React/Next.js + Tailwind components. No bloated page-builder lock-in." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I see how our redesigned hero section looks before paying?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Email your current URL to support@meloza.app for a free 15-minute custom hero preview, or lock in your 24-hour sprint slot directly via Creem with 2 full revision rounds included." }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you handle conversion copywriting and SEO/LLM discoverability?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Every sprint includes positioning teardown, outcome-driven headline rewriting, SoftwareApplication + FAQPage JSON-LD structured data, OpenGraph social cards, and llms.txt optimization for AI search engines." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #090b10; --surface: #11151f; --surface-2: #171d2b;
+      --border: rgba(255,255,255,0.09); --text: #f3f6fc; --muted: #94a3b8;
+      --accent: #3b82f6; --emerald: #10b981; --amber: #f59e0b; --rose: #f43f5e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", sans-serif;
+      background: radial-gradient(circle at 15% 0%, rgba(16,185,129,0.14), transparent 40%),
+                  radial-gradient(circle at 85% 8%, rgba(59,130,246,0.14), transparent 38%), var(--bg);
+      color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+    header {
+      position: sticky; top: 0; z-index: 50; backdrop-filter: blur(16px);
+      background: rgba(9,11,16,0.84); border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 66px; gap: 14px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; }
+    .brand-badge {
+      width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(135deg, #10b981, #3b82f6);
+      display: grid; place-items: center; font-weight: 900; color: #fff; font-size: 15px;
+    }
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .lang-btn {
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      padding: 6px 12px; border-radius: 99px; font-size: 13px; cursor: pointer; font-weight: 600;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 20px; border-radius: 10px; font-weight: 700; font-size: 14px;
+      cursor: pointer; border: 1px solid transparent; transition: transform 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: linear-gradient(135deg, #2563eb, #3b82f6); color: #fff; box-shadow: 0 8px 24px rgba(59,130,246,0.3); }
+    .btn-emerald { background: linear-gradient(135deg, #059669, #10b981); color: #fff; box-shadow: 0 8px 24px rgba(16,185,129,0.28); }
+    .btn-ghost { background: var(--surface); border-color: var(--border); color: var(--text); }
+    .hero { padding: 64px 0 42px; text-align: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 99px;
+      font-size: 12px; font-weight: 700; background: rgba(16,185,129,0.14); color: #6ee7b7;
+      border: 1px solid rgba(16,185,129,0.32); margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(30px, 4.8vw, 52px); line-height: 1.12; letter-spacing: -0.03em; max-width: 920px; margin: 0 auto 16px; font-weight: 850; }
+    .grad { background: linear-gradient(90deg, #34d399, #60a5fa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .sub { font-size: clamp(16px, 2vw, 18.5px); color: var(--muted); max-width: 760px; margin: 0 auto 28px; }
+    .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 34px; }
+    .section { padding: 48px 0; }
+    .sec-head { text-align: center; margin-bottom: 28px; }
+    .sec-head h2 { font-size: clamp(23px, 3.2vw, 34px); letter-spacing: -0.02em; margin-bottom: 8px; }
+    .sec-head p { color: var(--muted); font-size: 15px; max-width: 690px; margin: 0 auto; }
+
+    .sandbox {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    }
+    .sandbox-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+    .tool-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tool-tab {
+      padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--muted); font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .tool-tab.active { background: rgba(16,185,129,0.18); color: #fff; border-color: var(--emerald); }
+    .teardown-grid { display: grid; grid-template-columns: 1fr 1.12fr; gap: 18px; }
+    .card-leak { background: #171216; border: 1px solid rgba(244,63,94,0.32); border-radius: 12px; padding: 18px; }
+    .card-win { background: linear-gradient(160deg, #0d1d2a, #0c1f1a); border: 1px solid rgba(16,185,129,0.4); border-radius: 12px; padding: 18px; }
+    .slider-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
+    .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+    .kpi-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+    .kpi-val { font-size: 21px; font-weight: 800; color: #34d399; margin-top: 2px; }
+
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
+    .price-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 26px 22px; display: flex; flex-direction: column; justify-content: space-between; position: relative;
+    }
+    .price-card.featured {
+      border-color: #10b981; box-shadow: 0 0 0 1px #10b981, 0 24px 50px rgba(16,185,129,0.2);
+      background: linear-gradient(180deg, rgba(16,185,129,0.11), var(--surface) 38%);
+    }
+    .pop-tag {
+      position: absolute; top: -12px; right: 20px; background: linear-gradient(90deg, #059669, #2563eb);
+      color: #fff; font-size: 11px; font-weight: 800; padding: 4px 12px; border-radius: 99px;
+    }
+    .tier-price { font-size: 36px; font-weight: 900; margin: 8px 0 4px; }
+    .tier-price span { font-size: 13px; font-weight: 500; color: var(--muted); }
+    .check-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin: 14px 0; font-size: 13.5px; }
+    .check-list li::before { content: "✓ "; color: #34d399; font-weight: 800; }
+    .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    .faq-item h3 { font-size: 15px; margin-bottom: 6px; color: #fff; }
+    .faq-item p { font-size: 13.5px; color: var(--muted); }
+    footer { border-top: 1px solid var(--border); padding: 34px 0; margin-top: 40px; color: var(--muted); font-size: 13px; text-align: center; }
+    [data-zh] { display: none; }
+    body.zh [data-en] { display: none; }
+    body.zh [data-zh] { display: inline; }
+    body.zh div[data-zh], body.zh p[data-zh], body.zh h1[data-zh], body.zh h2[data-zh], body.zh h3[data-zh], body.zh ul[data-zh] { display: block; }
+    body.zh div[data-en], body.zh p[data-en], body.zh h1[data-en], body.zh h2[data-en], body.zh h3[data-en], body.zh ul[data-en] { display: none; }
+    @media (max-width: 860px) { .teardown-grid, .slider-row, .pricing-grid, .kpi-row, .faq-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="/" class="brand">
+        <span class="brand-badge">M</span>
+        <span>Meloza Studio <small style="color:var(--muted);font-weight:600;">/ 24h SaaS CRO</small></span>
+      </a>
+      <div class="nav-actions">
+        <a href="/demos/ai-devtools-pricing-landing-sample.html" class="btn btn-ghost" style="padding:7px 13px;font-size:12.5px;">
+          <span data-en>Full-Screen DevTools Sample ↗</span><span data-zh>全屏 SaaS 落地页样片 ↗</span>
+        </a>
+        <button class="lang-btn" onclick="document.body.classList.toggle('zh')">中文 / EN</button>
+        <a href="https://www.creem.io/product/prod_3Yiswr2Jp8IgImhwfdWFLi" target="_blank" rel="noopener" class="btn btn-emerald" style="padding:8px 14px;font-size:13px;">
+          <span data-en>Lock 24h Redesign ($149) →</span><span data-zh>锁单 24h 改版 ($149) →</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="pill">
+        <span data-en>⚡ 24-HOUR SAAS CRO SPRINT · 100/100 LIGHTHOUSE · ZERO WEBFLOW/FRAMER TAX</span>
+        <span data-zh>⚡ 24小时 SaaS 官网高转化重构 · 满分加载性能 · 零建站平台月租税</span>
+      </div>
+      <h1 data-en>Redesign Your Leaky <span class="grad">SaaS or AI Startup Landing Page</span> in 24 Hours for $149</h1>
+      <h1 data-zh>24 小时重构高转化 <span class="grad">SaaS 与 AI 出海独立站源码</span>（$149 一口价）</h1>
+      <p class="sub" data-en>Stop burning Product Hunt, Google Ads, and GitHub traffic on vague headlines and slow page builders. We rewrite your positioning, embed interactive product/pricing proof above the fold, and hand over clean HTML/Tailwind/React source code in 24 hours flat.</p>
+      <p class="sub" data-zh>告别月付 $39 的臃肿建站模板与自嗨式文案。我们在 24 小时内为您重写直击买家痛点的首屏架构、植入可交互计费/ROI 演示组件，并交付 100% 归属您的干净前端源码。</p>
+      <div class="hero-cta">
+        <a href="https://www.creem.io/product/prod_3Yiswr2Jp8IgImhwfdWFLi" target="_blank" rel="noopener" class="btn btn-emerald">
+          <span data-en>Start 24h SaaS Redesign ($149) →</span>
+          <span data-zh>立即预定 $149 24h 落地页改版 →</span>
+        </a>
+        <a href="/demos/ai-devtools-pricing-landing-sample.html" class="btn btn-ghost">
+          <span data-en>Inspect Live AI DevTools Sample →</span>
+          <span data-zh>查看 AI 开发者产品全屏样片 →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="sec-head">
+        <h2 data-en>Interactive Hero Teardown &amp; MRR Recovery Simulator</h2>
+        <h2 data-zh>首屏转化诊断与新增 MRR 回收测算器</h2>
+        <p data-en>Switch verticals below to compare why founder-written pages bounce at 88% — and calculate what a 24h CRO sprint unlocks on your existing traffic.</p>
+        <p data-zh>点击切换您的产品赛道，直观对比改版前后的首屏说服力差异与每月挽回的真实订单收入。</p>
+      </div>
+
+      <div class="sandbox">
+        <div class="sandbox-top">
+          <div class="tool-tabs">
+            <button class="tool-tab active" onclick="setVertical(0)">1. AI DevTools / API</button>
+            <button class="tool-tab" onclick="setVertical(1)">2. B2B Workflow SaaS</button>
+            <button class="tool-tab" onclick="setVertical(2)">3. FinTech / Compliance</button>
+          </div>
+          <span style="font-size:12px;color:#6ee7b7;font-weight:700;">Lighthouse Perf: 44 → 100 · LCP: 3.9s → 0.4s</span>
+        </div>
+
+        <div class="teardown-grid">
+          <div class="card-leak">
+            <div style="font-size:11px;font-weight:800;color:#fb7185;margin-bottom:8px;">✕ BEFORE: GENERIC TEMPLATE (~1.1% VISITOR → PAID/TRIAL)</div>
+            <div id="beforeHeadline" style="font-size:17px;font-weight:800;margin-bottom:8px;color:#ffe4e6;"></div>
+            <p id="beforeFlaw" style="font-size:13px;color:#cbd5e1;margin-bottom:12px;"></p>
+            <div style="font-size:12px;color:#fda4af;background:rgba(244,63,94,0.12);padding:8px 10px;border-radius:8px;">
+               Diagnostic: Visitors cannot tell pricing, integration effort, or concrete ROI within 5 seconds.
+            </div>
+          </div>
+
+          <div class="card-win">
+            <div style="font-size:11px;font-weight:800;color:#34d399;margin-bottom:8px;">✓ AFTER: MELOZA 24H CRO SPRINT (~3.4%+ VISITOR → PAID/TRIAL)</div>
+            <div id="afterHeadline" style="font-size:17px;font-weight:800;margin-bottom:8px;color:#ecfdf5;"></div>
+            <p id="afterWin" style="font-size:13px;color:#cbd5e1;margin-bottom:12px;"></p>
+            <div style="font-size:12px;color:#6ee7b7;background:rgba(16,185,129,0.14);padding:8px 10px;border-radius:8px;" id="afterWidget"></div>
+          </div>
+        </div>
+
+        <div class="slider-row">
+          <div>
+            <label style="font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;">
+              <span data-en>Monthly Unique Landing Page Visitors:</span>
+              <span data-zh>落地页每月独立访客数 (UV)：</span>
+              <strong id="uvLbl" style="color:#fff;">3,000 visitors/mo</strong>
+            </label>
+            <input id="uvRange" type="range" min="500" max="25000" step="500" value="3000" style="width:100%;margin-top:8px;accent-color:#10b981;" oninput="calcLift()" />
+          </div>
+          <div>
+            <label style="font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;">
+              <span data-en>Average Customer Value (Monthly or One-Time):</span>
+              <span data-zh>客单价 / 首月订阅均价：</span>
+              <strong id="acvLbl" style="color:#fff;">$49 / customer</strong>
+            </label>
+            <input id="acvRange" type="range" min="19" max="299" step="10" value="49" style="width:100%;margin-top:8px;accent-color:#3b82f6;" oninput="calcLift()" />
+          </div>
+        </div>
+
+        <div class="kpi-row">
+          <div class="kpi-card">
+            <div style="font-size:11.5px;color:var(--muted);" data-en>Extra Paid Conversions / Mo</div>
+            <div style="font-size:11.5px;color:var(--muted);" data-zh>每月净增付费转化客户</div>
+            <div class="kpi-val" id="extraCust">+21 customers/mo</div>
+          </div>
+          <div class="kpi-card">
+            <div style="font-size:11.5px;color:var(--muted);" data-en>Recovered Monthly Revenue</div>
+            <div style="font-size:11.5px;color:var(--muted);" data-zh>每月多挽回的直接营收</div>
+            <div class="kpi-val" id="extraRev">+$1,029 / mo</div>
+          </div>
+          <div class="kpi-card">
+            <div style="font-size:11.5px;color:var(--muted);" data-en>$149 Sprint Payback Window</div>
+            <div style="font-size:11.5px;color:var(--muted);" data-zh>$149 改版投入回本周期</div>
+            <div class="kpi-val" style="color:#f59e0b;" id="paybackDays">4.3 days</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <div class="sec-head">
+        <h2 data-en>Fixed-Price SaaS Redesign &amp; Launch Packages</h2>
+        <h2 data-zh>标准化一口价 SaaS 官网重构方案</h2>
+        <p data-en>Own 100% of the code forever. Instant Creem checkout with tax invoice, or email support@meloza.app for a free 15-minute hero preview.</p>
+        <p data-zh>一次买断永久拥有源码，免除建站平台月费。支持 Creem 担保支付或发邮件至 support@meloza.app 免费看首屏小样。</p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="price-card featured">
+          <div class="pop-tag">BESTSELLER · 24H TURNAROUND</div>
+          <div>
+            <div style="font-size:18px;font-weight:800;" data-en>24h SaaS Landing Page Source Pack</div>
+            <div style="font-size:18px;font-weight:800;" data-zh>24h 高转化 SaaS 落地页源码包</div>
+            <div class="tier-price">$149 <span>one-time</span></div>
+            <ul class="check-list" data-en>
+              <li>Positioning teardown + conversion-focused hero, social proof &amp; pricing table</li>
+              <li>100/100 mobile/desktop Core Web Vitals (clean HTML/Tailwind or React)</li>
+              <li>JSON-LD `SoftwareApplication` + `FAQPage` schema &amp; `llms.txt` for AI search</li>
+              <li>2 rapid revision rounds + 1-click deploy guide (Vercel / Cloudflare / GitHub)</li>
+            </ul>
+            <ul class="check-list" data-zh>
+              <li>痛点定位诊断 + 首屏价值主张、竞品对比表与高转化定价区重写</li>
+              <li>手机/桌面双端自适应，Google Lighthouse 性能评分直达 98–100</li>
+              <li>内置 Google 结构化 Schema 与 ChatGPT/Perplexity AI 搜索收录优化</li>
+              <li>24 小时内交付全套无加密干净源码 + 2 轮细节精修</li>
+            </ul>
+          </div>
+          <a class="btn btn-emerald" style="width:100%;margin-top:14px;" href="https://www.creem.io/product/prod_3Yiswr2Jp8IgImhwfdWFLi" target="_blank" rel="noopener">Order $149 24h Redesign →</a>
+        </div>
+
+        <div class="price-card">
+          <div>
+            <div style="font-size:18px;font-weight:800;" data-en>Interactive Sandbox + CRO Site Kit</div>
+            <div style="font-size:18px;font-weight:800;" data-zh>落地页 + 站内可交互产品沙盒包</div>
+            <div class="tier-price">$299 <span>one-time</span></div>
+            <ul class="check-list" data-en>
+              <li>Everything in the $149 24h SaaS Landing Page Source Pack</li>
+              <li>Custom interactive product playground, live API/code tester, or ROI calculator</li>
+              <li>3 additional SEO comparison pages (`vs Competitor` high-intent capture)</li>
+              <li>30-second 1080p HD product walkthrough video (48h delivery)</li>
+            </ul>
+            <ul class="check-list" data-zh>
+              <li>包含 $149 档全部高转化主落地页设计与源码</li>
+              <li>定制专属站内可点击产品微沙盒 / 实时价格测算器（免注册先体验）</li>
+              <li>额外扩充 3 个高搜索意图竞品对比着陆页（`Alternative` 截流页）</li>
+              <li>附赠 30 秒 1080p 产品实机演示短视频（48 小时交付）</li>
+            </ul>
+          </div>
+          <a class="btn btn-primary" style="width:100%;margin-top:14px;" href="https://www.creem.io/product/prod_3EP4IaeqGK5Tavym5pYD87" target="_blank" rel="noopener">Order $299 Interactive CRO Kit →</a>
+        </div>
+
+        <div class="price-card">
+          <div>
+            <div style="font-size:18px;font-weight:800;" data-en>Full SaaS Relaunch + Deck + Videos</div>
+            <div style="font-size:18px;font-weight:800;" data-zh>全栈品牌升级 + 融资BP + 双视频包</div>
+            <div class="tier-price">$499 <span>one-time</span></div>
+            <ul class="check-list" data-en>
+              <li>Multi-page marketing site + interactive product demo + Stripe/Creem checkout wiring</li>
+              <li>15-slide consulting-grade enterprise sales or seed investor `.pptx` deck</li>
+              <li>16:9 Product Hunt / X launch video + 9:16 vertical short-form video</li>
+              <li>Complete launch kit delivered within 72 hours</li>
+            </ul>
+            <ul class="check-list" data-zh>
+              <li>多页面完整营销官网 + 交互式产品样片 + 支付收款链路打通</li>
+              <li>配套 15 页麦肯锡风格融资路演 / 大客户销售可编辑 `.pptx`</li>
+              <li>横版 16:9 首发宣传片 + 竖版 9:16 短视频全套成片</li>
+              <li>72 小时一站式配齐产品商业化全部门面资产</li>
+            </ul>
+          </div>
+          <a class="btn btn-ghost" style="width:100%;margin-top:14px;" href="https://www.creem.io/product/prod_4p3qtLQiE2DtdIPiet34Av" target="_blank" rel="noopener">Order $499 Full Relaunch →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="faq-grid">
+        <div class="faq-item">
+          <h3 data-en>Can you migrate us off expensive Webflow / Framer plans?</h3>
+          <h3 data-zh>可以把现有的 Webflow / Framer 页面迁移成免月费源码吗？</h3>
+          <p data-en>Yes. Many founders save $360–$600/year immediately by moving from slow visual builders to our clean static/React codebase hosted free on Cloudflare Pages or Vercel.</p>
+          <p data-zh>完全支持。我们将您现有的页面重构为干净极速的原版代码，直接免费托管在 Cloudflare Pages 或 Vercel，每年立省数千元年费。</p>
+        </div>
+        <div class="faq-item">
+          <h3 data-en>What do you need from us to start the 24h clock?</h3>
+          <h3 data-zh>下单后需要我提供哪些资料即可启动？</h3>
+          <p data-en>Just your existing URL (or rough Notion pitch), pricing tiers, and 1–2 product screenshots. We handle copywriting, layout architecture, interactive widgets, and responsive QA.</p>
+          <p data-zh>只需发送现有网址（或一段产品说明文字）及定价档位，文案提炼、交互视觉设计与多端适配全部由我们包办。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div style="margin-bottom:8px;"><strong>Meloza Studio</strong> · 24h SaaS CRO Sprints, Custom Chrome/MCP Engineering &amp; Clickable MVPs</div>
+      <div style="display:flex;justify-content:center;gap:18px;flex-wrap:wrap;">
+        <a href="/">Studio Home</a>
+        <a href="/custom-chrome-extension-development-48h.html">48h Chrome Extension Sprint</a>
+        <a href="/custom-mcp-server-development.html">48h Custom MCP Server</a>
+        <a href="/clickable-mvp-prototype-sprint.html">48h Clickable MVP</a>
+        <a href="/demos/ai-devtools-pricing-landing-sample.html">DevTools Landing Sample</a>
+        <a href="mailto:support@meloza.app">support@meloza.app</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const VERTICALS = [
+      {
+        beforeH: "“Next-Generation AI Infrastructure for Modern Engineering Teams”",
+        beforeP: "3MB hero Lottie animation, no code snippet above the fold, 'Contact Sales' gate on basic developer tier.",
+        afterH: "“Index 10M Vectors in 9ms — Drop-In Postgres Hybrid Search at 1/5th Pinecone's Bill”",
+        afterP: "Copy-paste 4-line TypeScript SDK snippet + live cost slider right in the hero + instant self-serve checkout.",
+        widget: "Embedded Above-the-Fold Proof: Live Query Cost Comparator + Copyable cURL / TS Quickstart"
+      },
+      {
+        beforeH: "“Empowering Operations With Seamless Intelligent Workflows”",
+        beforeP: "Stock illustrations, 7 vague feature cards, zero proof of how many manual hours the team actually saves.",
+        afterH: "“Turn Messy Supplier PDFs into Audited ERP Purchase Orders in 14 Seconds”",
+        afterP: "Interactive 1-click sample invoice parser right on the homepage — buyers test the aha-moment with zero signup.",
+        widget: "Embedded Above-the-Fold Proof: Zero-Login Sample Document Sandbox + Labor Savings Calculator"
+      },
+      {
+        beforeH: "“Trusted Compliance Automation for Growing Enterprises”",
+        beforeP: "Cluttered navigation, buried SOC2/local-privacy posture, mobile CTA hidden below 4 screens of jargon.",
+        afterH: "“Pass Customer Security Questionnaires in 20 Minutes With Citation-Locked Answers”",
+        afterP: "Clear security architecture diagram, transparent flat-rate pricing table, and 1-click sample audit export.",
+        widget: "Embedded Above-the-Fold Proof: Interactive Security Scope Matrix + Instant Sample Report Download"
+      }
+    ];
+    function setVertical(i) {
+      document.querySelectorAll('.tool-tab').forEach((b, idx) => b.classList.toggle('active', idx === i));
+      const v = VERTICALS[i];
+      document.getElementById('beforeHeadline').textContent = v.beforeH;
+      document.getElementById('beforeFlaw').textContent = v.beforeP;
+      document.getElementById('afterHeadline').textContent = v.afterH;
+      document.getElementById('afterWin').textContent = v.afterP;
+      document.getElementById('afterWidget').textContent = v.widget;
+    }
+    function calcLift() {
+      const uv = Number(document.getElementById('uvRange').value);
+      const acv = Number(document.getElementById('acvRange').value);
+      document.getElementById('uvLbl').textContent = uv.toLocaleString() + " visitors/mo";
+      document.getElementById('acvLbl').textContent = "$" + acv.toLocaleString() + " / customer";
+      const extra = Math.max(1, Math.round(uv * 0.007));
+      const rev = extra * acv;
+      const days = Math.max(0.5, (149 / (rev / 30))).toFixed(1);
+      document.getElementById('extraCust').textContent = "+" + extra.toLocaleString() + " customers/mo";
+      document.getElementById('extraRev').textContent = "+$" + rev.toLocaleString() + " / mo";
+      document.getElementById('paybackDays').textContent = days + " days";
+    }
+    if (location.search.includes('lang=zh') || (navigator.language && navigator.language.toLowerCase().startsWith('zh') && !location.search.includes('lang=en'))) {
+      document.body.classList.add('zh');
+    }
+    setVertical(0);
+    calcLift();
+  </script>
+  <script data-meloza-analytics="studio">(function(){try{if(location.protocol!=='https:'||navigator.webdriver||/bot|crawl|spider|slurp|headless|lighthouse|pagespeed|gtmetrix|pingdom|curl|wget|python/i.test(navigator.userAgent||''))return;var s='studio',d=new Date(Date.now()+288e5).toISOString().slice(0,10).replace(/-/g,'_'),b='https://abacus.jasoncameron.dev/hit/meloza_analytics_9f4c2e8a/';fetch(b+'pv_'+s+'_'+d,{mode:'cors',keepalive:true}).catch(function(){});fetch(b+'tot_'+s,{mode:'cors',keepalive:true}).catch(function(){});var k='_mz_uv_'+s+'_'+d;if(!localStorage.getItem(k)){localStorage.setItem(k,'1');fetch(b+'uv_'+s+'_'+d,{mode:'cors',keepalive:true}).catch(function(){});}}catch(e){}})();</script>
+</body>
+</html>
