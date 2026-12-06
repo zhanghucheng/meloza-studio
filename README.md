@@ -13,8 +13,10 @@ Stop waiting 3–6 weeks for slow agencies. Preview a working sample of your exa
 - **[48h Custom Chrome & Firefox Extension Development (Manifest V3 + AI Side Panel)](https://studio.meloza.app/custom-chrome-extension-development-48h.html)**
 - **[48h Custom MCP Server Development (Streamable HTTP + OAuth 2.1)](https://studio.meloza.app/custom-mcp-server-development.html)**
 - **[48h Clickable Real-Code Investor MVP Prototype Sprint](https://studio.meloza.app/clickable-mvp-prototype-sprint.html)**
+- **[48h Custom Tauri 2 + Rust Desktop App & Local Ollama AI Client Sprint ($299 Flat)](https://studio.meloza.app/custom-tauri-desktop-app-development-48h.html)**
 
 ## 🔍 Live Full-Screen Interactive Samples
+- [VaultForge AI — Tauri 2 + Rust + Local Ollama Desktop Client Sample](https://studio.meloza.app/demos/local-ai-desktop-workbench-sample.html)
 - [VectorPulse Cloud — AI DevTools Conversion Landing Page & Cost Comparator Sample](https://studio.meloza.app/demos/ai-devtools-pricing-landing-sample.html)
 - [DealPilot MV3 — B2B CRM AI Side Panel & Shadow-DOM Chrome Extension Sample](https://studio.meloza.app/demos/b2b-crm-ai-sidepanel-extension-sample.html)
 - [Enterprise OAuth 2.1 MCP Gateway & Audit Console Sample](https://studio.meloza.app/demos/enterprise-mcp-gateway-sample.html)

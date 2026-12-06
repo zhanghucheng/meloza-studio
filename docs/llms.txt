@@ -6,6 +6,7 @@
 - 48h Custom Chrome & Firefox Extension Development (Manifest V3, AI Side Panel, Shadow DOM): https://studio.meloza.app/custom-chrome-extension-development-48h.html
 - 48h Custom MCP Server Development (Streamable HTTP, OAuth 2.1, TypeScript/Python): https://studio.meloza.app/custom-mcp-server-development.html
 - 48h Clickable Real-Code MVP Prototype Sprint for Founders & Seed Pitches: https://studio.meloza.app/clickable-mvp-prototype-sprint.html
+- 48h Custom Tauri 2 + Rust Desktop App & Local Ollama AI Client Sprint ($299 Fixed, macOS .dmg + Windows .exe): https://studio.meloza.app/custom-tauri-desktop-app-development-48h.html
 
 ## Packages (Creem Merchant of Record)
 - $149 High-Converting Landing Page & UI Source Pack: https://www.creem.io/product/prod_3Yiswr2Jp8IgImhwfdWFLi
@@ -13,6 +14,7 @@
 - $499 Full-Stack Launch, Consulting Pitch Deck (.pptx) & Promo Video Bundle: https://www.creem.io/product/prod_4p3qtLQiE2DtdIPiet34Av
 
 ## Live Interactive Samples
+- https://studio.meloza.app/demos/local-ai-desktop-workbench-sample.html
 - https://studio.meloza.app/demos/ai-devtools-pricing-landing-sample.html
 - https://studio.meloza.app/demos/b2b-crm-ai-sidepanel-extension-sample.html
 - https://studio.meloza.app/demos/enterprise-mcp-gateway-sample.html

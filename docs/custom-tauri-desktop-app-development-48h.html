@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Custom Tauri 2 + Rust Desktop App Development in 48h — macOS, Windows &amp; Local Ollama AI | Meloza Studio</title>
+  <meta name="description" content="Fixed-price $299–$499 custom Tauri 2 + Rust desktop app development &amp; Electron-to-Tauri migration in 48 hours. Ship lightweight (<18MB) macOS .dmg &amp; Windows .exe apps with SQLite, local Ollama AI, and 100% IP ownership." />
+  <link rel="canonical" href="https://studio.meloza.app/custom-tauri-desktop-app-development-48h.html" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "name": "48-Hour Custom Tauri 2 + Rust Desktop App & Local AI Client Sprint",
+        "provider": { "@type": "Organization", "name": "Meloza Studio", "url": "https://studio.meloza.app/" },
+        "url": "https://studio.meloza.app/custom-tauri-desktop-app-development-48h.html",
+        "description": "Turnkey Tauri 2 + Rust cross-platform desktop application engineering (macOS .dmg, Homebrew Cask, Windows .exe/.msi) with local SQLite/SHA-256 vaults, air-gapped Ollama LLM integration, offline license verification, and full source ownership.",
+        "offers": [
+          { "@type": "Offer", "name": "Desktop UI Shell & Architecture Spec Sprint", "price": "149.00", "priceCurrency": "USD", "url": "https://www.creem.io/product/prod_3Yiswr2Jp8IgImhwfdWFLi" },
+          { "@type": "Offer", "name": "Custom Tauri 2 + Rust Desktop MVP Source Kit (48h)", "price": "299.00", "priceCurrency": "USD", "url": "https://www.creem.io/product/prod_3EP4IaeqGK5Tavym5pYD87" },
+          { "@type": "Offer", "name": "Full-Stack Desktop App + Marketing Site + CI/CD Release + Pitch Bundle", "price": "499.00", "priceCurrency": "USD", "url": "https://www.creem.io/product/prod_4p3qtLQiE2DtdIPiet34Av" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why build with Tauri 2 + Rust instead of Electron?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Tauri 2 uses native OS webviews (WKWebView on macOS, WebView2 on Windows) paired with a memory-safe Rust backend, cutting installer sizes from 180MB+ down to 8–18MB and reducing idle RAM usage by over 80% while keeping confidential user files strictly local." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can you integrate local Ollama or offline licensing into our desktop app?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. We ship production Tauri 2 apps with built-in localhost Ollama (127.0.0.1:11434) + BYOK OpenAI/Anthropic/DeepSeek routing, read-only local filesystem/SQLite vaults, and Ed25519 or Stripe/Creem license key verification." }
+          },
+          {
+            "@type": "Question",
+            "name": "What build artifacts do we receive in 48 hours?",
+            "acceptedAnswer": { "@type": "Answer", "text": "You receive 100% of the Rust + React/TypeScript source repository, GitHub Actions multi-OS build workflows producing macOS Apple Silicon/Intel .dmg and Windows .exe/.msi installers, a Homebrew Cask formula, and a 30s HD walkthrough video." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #090b10; --surface: #11151f; --surface-2: #171d2b;
+      --border: rgba(255,255,255,0.09); --text: #f3f6fc; --muted: #94a3b8;
+      --accent: #3b82f6; --emerald: #10b981; --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", sans-serif;
+      background: radial-gradient(circle at 18% 0%, rgba(16,185,129,0.14), transparent 40%),
+                  radial-gradient(circle at 82% 8%, rgba(59,130,246,0.12), transparent 36%), var(--bg);
+      color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+    header { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(16px); background: rgba(9,11,16,0.84); border-bottom: 1px solid var(--border); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 66px; gap: 14px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; }
+    .brand-badge { width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(135deg, #10b981, #3b82f6); display: grid; place-items: center; font-weight: 900; color: #fff; font-size: 15px; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .lang-btn { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); padding: 6px 12px; border-radius: 99px; font-size: 13px; cursor: pointer; font-weight: 600; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 20px; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer; border: 1px solid transparent; transition: transform 0.15s ease; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: linear-gradient(135deg, #2563eb, #3b82f6); color: #fff; box-shadow: 0 8px 24px rgba(59,130,246,0.3); }
+    .btn-emerald { background: linear-gradient(135deg, #059669, #10b981); color: #fff; box-shadow: 0 8px 24px rgba(16,185,129,0.26); }
+    .btn-ghost { background: var(--surface); border-color: var(--border); color: var(--text); }
+    .hero { padding: 64px 0 42px; text-align: center; }
+    .pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 99px; font-size: 12px; font-weight: 700; background: rgba(16,185,129,0.14); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.32); margin-bottom: 18px; }
+    h1 { font-size: clamp(30px, 4.8vw, 52px); line-height: 1.12; letter-spacing: -0.03em; max-width: 920px; margin: 0 auto 16px; font-weight: 850; }
+    .grad { background: linear-gradient(90deg, #34d399, #60a5fa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .sub { font-size: clamp(16px, 2vw, 18.5px); color: var(--muted); max-width: 760px; margin: 0 auto 28px; }
+    .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 34px; }
+    .section { padding: 48px 0; }
+    .sec-head { text-align: center; margin-bottom: 28px; }
+    .sec-head h2 { font-size: clamp(23px, 3.2vw, 34px); letter-spacing: -0.02em; margin-bottom: 8px; }
+    .sec-head p { color: var(--muted); font-size: 15px; max-width: 680px; margin: 0 auto; }
+    .sandbox { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.45); }
+    .sandbox-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 18px; align-items: start; }
+    .code-box { background: #070a11; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 16px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; color: #cbd5e1; overflow-x: auto; line-height: 1.55; white-space: pre-wrap; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
+    .kpi { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px; text-align: center; }
+    .kpi strong { font-size: 20px; color: #34d399; display: block; }
+    .kpi span { font-size: 12px; color: var(--muted); }
+    .tab-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .tab-chip { padding: 8px 13px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--muted); font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .tab-chip.active { background: rgba(16,185,129,0.18); color: #fff; border-color: var(--emerald); }
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .price-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
+    .price-card.featured { border: 2px solid var(--emerald); box-shadow: 0 16px 40px rgba(16,185,129,0.16); }
+    .price-val { font-size: 34px; font-weight: 850; margin: 8px 0; }
+    .check-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin: 14px 0 20px; font-size: 13.5px; color: #cbd5e1; }
+    .check-list li::before { content: "✓ "; color: #34d399; font-weight: 800; }
+    .faq-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin-bottom: 12px; }
+    .faq-box h3 { font-size: 15.5px; margin-bottom: 6px; }
+    .faq-box p { font-size: 14px; color: var(--muted); }
+    footer { border-top: 1px solid var(--border); padding: 32px 0 48px; text-align: center; font-size: 13px; color: var(--muted); }
+    [data-zh] { display: none; }
+    body.zh [data-en] { display: none; }
+    body.zh [data-zh] { display: revert; }
+    @media (max-width: 860px) { .sandbox-grid, .pricing-grid, .kpi-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="/"><span class="brand-badge">M</span><span>Meloza Studio</span></a>
+      <div class="nav-actions">
+        <a class="btn btn-ghost" style="padding:7px 13px;font-size:13px;" href="/demos/local-ai-desktop-workbench-sample.html">Live Tauri UI Sample →</a>
+        <button class="lang-btn" onclick="document.body.classList.toggle('zh')">EN / 中文</button>
+        <a class="btn btn-emerald" style="padding:8px 15px;font-size:13px;" href="https://www.creem.io/product/prod_3EP4IaeqGK5Tavym5pYD87" target="_blank" rel="noopener">$299 Lock 48h Sprint →</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="pill">
+        <span data-en>TAURI 2 + RUST · MACOS .DMG &amp; WINDOWS .EXE · 48-HOUR TURNKEY DELIVERY</span>
+        <span data-zh>TAURI 2 + RUST 原生桌面软件定制 · MAC + WINDOWS 双端安装包 48 小时极速交付</span>
+      </div>
+      <h1 data-en>Ship a <span class="grad">12MB Tauri 2 + Rust Desktop App</span> With Local Ollama AI in 48 Hours.</h1>
+      <h1 data-zh>48 小时定制交付 <span class="grad">12MB 轻量级 Tauri 2 + Rust</span> 本地优先 AI 桌面客户端</h1>
+      <p class="sub" data-en>Ditch bloated 220MB Electron wrappers and cloud API margin bleed. We engineer cross-platform macOS (.dmg + Homebrew Cask) &amp; Windows (.exe) desktop clients with Rust IPC, SQLite/SHA-256 local vaults, and air-gapped Ollama inference — fixed price $299.</p>
+      <p class="sub" data-zh>告别臃肿卡顿的 200MB Electron 套壳与云端算力损耗。为您定制基于 Tauri 2 + Rust 的跨平台桌面软件（macOS + Windows 自动打包工作流、本机 SQLite 加密库、离线 Ollama 大模型接入与激活码授权），一口价 $299 买断全部源码。</p>
+      <div class="hero-cta">
+        <a class="btn btn-emerald" href="https://www.creem.io/product/prod_3EP4IaeqGK5Tavym5pYD87" target="_blank" rel="noopener">
+          <span data-en>Order $299 Tauri 2 Desktop Kit (48h) →</span>
+          <span data-zh>立即锁单 $299 Tauri 2 桌面定制包 (48h) →</span>
+        </a>
+        <a class="btn btn-primary" href="/demos/local-ai-desktop-workbench-sample.html">
+          <span data-en>Open Full-Screen Tauri Workbench Sample →</span>
+          <span data-zh>全屏试玩 Tauri 2 本地 AI 桌面样片 →</span>
+        </a>
+        <a class="btn btn-ghost" href="mailto:support@meloza.app?subject=Free%2015m%20Tauri%20Desktop%20Preview">
+          <span data-en>Request Free 15-Min Custom UI Preview</span>
+          <span data-zh>免费预约 15 分钟定制桌面小样</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="sec-head">
+        <h2 data-en>Interactive Electron vs. Tauri 2 + Local Ollama Margin Simulator</h2>
+        <h2 data-zh>Electron 云端架构 vs Tauri 2 + 本机 Ollama 成本与体积实测器</h2>
+        <p data-en>Slide your active desktop user count and inspect real Rust IPC patterns we ship in production (powers our own flagship PatentGrow &amp; StepCast desktop clients).</p>
+        <p data-zh>拖动活跃桌面用户规模，实时测算切换为 Tauri 2 + 本机端侧推理每年节省的云端 Token 与分发带宽成本。</p>
+      </div>
+
+      <div class="sandbox">
+        <div class="sandbox-grid">
+          <div>
+            <label style="font-size:13px;font-weight:700;display:flex;justify-content:space-between;margin-bottom:8px;">
+              <span>Active Desktop Users / 活跃客户端用户数</span>
+              <span id="userOut" style="color:#60a5fa;">1,500 users</span>
+            </label>
+            <input type="range" min="100" max="10000" step="100" value="1500" style="width:100%;accent-color:#10b981;" oninput="calcTauri(this.value)" />
+            <div class="kpi-grid">
+              <div class="kpi"><strong>11.8 MB</strong><span>Tauri .dmg (vs 214 MB Electron)</span></div>
+              <div class="kpi"><strong>38 MB</strong><span>Idle RAM (vs 620 MB Electron)</span></div>
+              <div class="kpi"><strong id="cloudSave">$27,000/yr</strong><span>Saved via Local Ollama Offload</span></div>
+            </div>
+            <p style="margin-top:16px;font-size:13px;color:var(--muted);">
+              <strong>Proof in Production:</strong> Built by the same engineering studio behind <a href="https://patentgrow.meloza.app" style="color:#34d399;text-decoration:underline;">PatentGrow Desktop</a> (Tauri 2 + Rust + Ollama) and <a href="https://stepcast.meloza.app" style="color:#60a5fa;text-decoration:underline;">StepCast</a> (featured in 120k★ Awesome-Mac).
+            </p>
+          </div>
+
+          <div>
+            <div class="tab-row">
+              <button class="tab-chip active" onclick="setRustTab(0)">1. Read-Only Vault IPC</button>
+              <button class="tab-chip" onclick="setRustTab(1)">2. Local Ollama Stream</button>
+              <button class="tab-chip" onclick="setRustTab(2)">3. Ed25519 Offline License</button>
+            </div>
+            <pre class="code-box" id="rustCode">#[tauri::command]
+pub async fn scan_local_vault(dir: PathBuf) -&gt; Result&lt;VaultIndex, String&gt; {
+    // Strictly read-only walk + SHA-256 provenance hashing in Rust
+    let entries = walk_readonly(&amp;dir).map_err(|e| e.to_string())?;
+    Ok(VaultIndex::from_hashed_files(entries))
+}</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="sec-head">
+        <h2 data-en>Fixed-Price Turnkey Desktop Engineering Bundles</h2>
+        <h2 data-zh>透明一口价买断套餐（Creem 担保结账 · 100% 源码归属客户）</h2>
+      </div>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div>
+            <div style="font-size:12px;color:#60a5fa;font-weight:800;">24H DESKTOP UI &amp; SPEC</div>
+            <div class="price-val">$149</div>
+            <ul class="check-list">
+              <li>Clickable desktop UI shell (macOS/Win window chrome + dark/light themes)</li>
+              <li>Tauri 2 capability permissions &amp; Rust IPC schema blueprint</li>
+              <li>Landing page HTML kit ready to collect pre-orders</li>
+            </ul>
+          </div>
+          <a class="btn btn-ghost" href="https://www.creem.io/product/prod_3Yiswr2Jp8IgImhwfdWFLi" target="_blank" rel="noopener">Order $149 UI Pack →</a>
+        </div>
+
+        <div class="price-card featured">
+          <div>
+            <div style="font-size:12px;color:#34d399;font-weight:800;">★ MOST POPULAR · 48H TAURI 2 MVP</div>
+            <div class="price-val">$299</div>
+            <ul class="check-list">
+              <li>Complete Tauri 2 + Rust + React/TS cross-platform codebase</li>
+              <li>Local SQLite / file parser + Ollama (`127.0.0.1:11434`) &amp; BYOK LLM router</li>
+              <li>GitHub Actions CI building macOS `.dmg` + Windows `.exe` automatically</li>
+              <li>30s 1080p HD product demo video + full IP ownership</li>
+            </ul>
+          </div>
+          <a class="btn btn-emerald" href="https://www.creem.io/product/prod_3EP4IaeqGK5Tavym5pYD87" target="_blank" rel="noopener">Order $299 Tauri 2 Kit →</a>
+        </div>
+
+        <div class="price-card">
+          <div>
+            <div style="font-size:12px;color:#f59e0b;font-weight:800;">72H FULL COMMERCIAL LAUNCH</div>
+            <div class="price-val">$499</div>
+            <ul class="check-list">
+              <li>Everything in the $299 Tauri 2 + Rust Desktop MVP Kit</li>
+              <li>Self-serve license key activation system (Stripe / Creem / Ed25519)</li>
+              <li>High-converting marketing website + Homebrew Cask + SEO schema</li>
+              <li>15-slide editable `.pptx` investor/enterprise deck + 16:9 &amp; 9:16 videos</li>
+            </ul>
+          </div>
+          <a class="btn btn-primary" href="https://www.creem.io/product/prod_4p3qtLQiE2DtdIPiet34Av" target="_blank" rel="noopener">Order $499 Commercial Bundle →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="sec-head"><h2>Technical FAQ</h2></div>
+      <div class="faq-box">
+        <h3>Why build with Tauri 2 + Rust instead of Electron?</h3>
+        <p>Tauri 2 uses native OS webviews paired with a memory-safe Rust backend, cutting installer sizes from 180MB+ down to 8–18MB and reducing idle RAM usage by over 80% while keeping confidential user files strictly on local disk.</p>
+      </div>
+      <div class="faq-box">
+        <h3>Can you migrate our existing React / Next.js / Electron app to Tauri 2?</h3>
+        <p>Yes. Your existing React/Vue/Svelte frontend drops straight into Tauri 2 while we port Node filesystem, SQLite, tray menu, global shortcut, and local LLM calls to clean, audited Rust `#[tauri::command]` handlers within 48 hours.</p>
+      </div>
+      <div class="faq-box">
+        <h3>Do we own 100% of the Rust &amp; frontend source code?</h3>
+        <p>100%. No recurring agency retainers or proprietary lock-in — you get the complete Git repository, GitHub Actions release pipeline, Homebrew Cask formula, and build documentation.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div style="margin-bottom:10px;"><strong>Meloza Studio</strong> · 24–48h Turnkey Web, Tauri 2 Desktop, MV3 Extension &amp; MCP Engineering</div>
+      <div style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap;">
+        <a href="/">Studio Home</a>
+        <a href="/saas-landing-page-redesign-24h.html">24h SaaS Redesign ($149)</a>
+        <a href="/custom-chrome-extension-development-48h.html">48h Chrome Extension ($299)</a>
+        <a href="/custom-mcp-server-development.html">48h Custom MCP Server ($299)</a>
+        <a href="/clickable-mvp-prototype-sprint.html">48h Investor MVP ($299)</a>
+        <a href="/demos/local-ai-desktop-workbench-sample.html">Tauri 2 Sample</a>
+        <a href="/terms.html">Terms</a>
+        <a href="/privacy.html">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const SNIPPETS = [
+`#[tauri::command]
+pub async fn scan_local_vault(dir: PathBuf) -> Result<VaultIndex, String> {
+    // Strictly read-only walk + SHA-256 provenance hashing in Rust
+    let entries = walk_readonly(&dir).map_err(|e| e.to_string())?;
+    Ok(VaultIndex::from_hashed_files(entries))
+}`,
+`#[tauri::command]
+pub async fn stream_ollama_local(model: String, prompt: String, win: Window) -> Result<(), String> {
+    // Zero-egress loopback call to http://127.0.0.1:11434/api/generate
+    stream_ndjson("http://127.0.0.1:11434/api/generate", &model, &prompt, |tok| {
+        let _ = win.emit("ollama-token", tok);
+    }).await
+}`,
+`#[tauri::command]
+pub fn verify_offline_license(key: &str, pubkey_hex: &str) -> Result<LicenseClaims, String> {
+    // Deterministic Ed25519 signature check — works in air-gapped enterprise labs
+    ed25519_verify_token(key, pubkey_hex).map_err(|_| "Invalid license signature".into())
+}`
+    ];
+    function setRustTab(idx) {
+      document.querySelectorAll('.tab-chip').forEach((b, i) => b.classList.toggle('active', i === idx));
+      document.getElementById('rustCode').textContent = SNIPPETS[idx];
+    }
+    function calcTauri(val) {
+      const n = Number(val);
+      document.getElementById('userOut').textContent = n.toLocaleString() + ' users';
+      const saved = Math.round(n * 1.5 * 12);
+      document.getElementById('cloudSave').textContent = '$' + saved.toLocaleString() + '/yr';
+    }
+    if (location.search.includes('lang=zh')) document.body.classList.add('zh');
+  </script>
+  <script data-meloza-analytics="studio">(function(){try{if(location.protocol!=='https:'||navigator.webdriver||/bot|crawl|spider|slurp|headless|lighthouse|pagespeed|gtmetrix|pingdom|curl|wget|python/i.test(navigator.userAgent||''))return;var s='studio',d=new Date(Date.now()+288e5).toISOString().slice(0,10).replace(/-/g,'_'),b='https://abacus.jasoncameron.dev/hit/meloza_analytics_9f4c2e8a/';fetch(b+'pv_'+s+'_'+d,{mode:'cors',keepalive:true}).catch(function(){});fetch(b+'tot_'+s,{mode:'cors',keepalive:true}).catch(function(){});var k='_mz_uv_'+s+'_'+d;if(!localStorage.getItem(k)){localStorage.setItem(k,'1');fetch(b+'uv_'+s+'_'+d,{mode:'cors',keepalive:true}).catch(function(){});}}catch(e){}})();</script>
+</body>
+</html>

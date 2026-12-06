@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VaultForge AI — Tauri 2 + Rust + Local Ollama Desktop Client Sample | Meloza Studio</title>
+  <meta name="description" content="Interactive live sample of a $299 48-hour Tauri 2 + Rust + Local Ollama desktop workbench engineered by Meloza Studio." />
+  <link rel="canonical" href="https://studio.meloza.app/demos/local-ai-desktop-workbench-sample.html" />
+  <style>
+    :root { --bg: #0b0f17; --rail: #111827; --panel: #161f30; --border: rgba(255,255,255,0.1); --text: #f1f5f9; --muted: #94a3b8; --emerald: #10b981; --blue: #3b82f6; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+    .titlebar { height: 44px; background: #070a10; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 16px; font-size: 12.5px; }
+    .dots { display: flex; gap: 7px; align-items: center; }
+    .dots span { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+    .workspace { flex: 1; display: grid; grid-template-columns: 260px 1fr 310px; min-height: calc(100vh - 104px); }
+    .rail { background: var(--rail); border-right: 1px solid var(--border); padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .doc-btn { text-align: left; padding: 11px 12px; border-radius: 9px; border: 1px solid var(--border); background: rgba(255,255,255,0.02); color: var(--text); cursor: pointer; }
+    .doc-btn.active { border-color: var(--emerald); background: rgba(16,185,129,0.12); }
+    .doc-btn small { display: block; color: var(--muted); font-size: 11px; margin-top: 3px; font-family: ui-monospace, monospace; }
+    .stage { padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 99px; background: rgba(16,185,129,0.16); color: #6ee7b7; }
+    .inspector { background: var(--rail); border-left: 1px solid var(--border); padding: 16px; font-family: ui-monospace, SFMono-Regular, monospace; font-size: 12px; display: flex; flex-direction: column; gap: 12px; }
+    .log { background: #06090f; border: 1px solid var(--border); border-radius: 8px; padding: 12px; color: #a7f3d0; line-height: 1.55; white-space: pre-wrap; flex: 1; }
+    .sticky-cta { height: 60px; background: #0f172a; border-top: 1px solid rgba(16,185,129,0.4); display: flex; align-items: center; justify-content: space-between; padding: 0 20px; gap: 12px; flex-wrap: wrap; }
+    .cta-btn { padding: 9px 18px; border-radius: 8px; background: linear-gradient(135deg, #059669, #10b981); color: #fff; font-weight: 700; font-size: 13.5px; text-decoration: none; }
+    @media (max-width: 900px) { .workspace { grid-template-columns: 1fr; } .sticky-cta { height: auto; padding: 12px 16px; } }
+  </style>
+</head>
+<body>
+  <div class="titlebar">
+    <div class="dots">
+      <span style="background:#ef4444;"></span><span style="background:#f59e0b;"></span><span style="background:#10b981;"></span>
+      <strong style="margin-left:10px;">VaultForge AI v1.0 (Tauri 2 + Rust Sample)</strong>
+    </div>
+    <div style="color:#6ee7b7;font-family:ui-monospace,monospace;">RAM: 37.4 MB · Egress: 0 KB (127.0.0.1:11434)</div>
+  </div>
+
+  <div class="workspace">
+    <aside class="rail">
+      <div style="font-size:11px;font-weight:800;color:var(--muted);letter-spacing:0.06em;">LOCAL SQLITE + FS VAULT</div>
+      <button class="doc-btn active" onclick="pickDoc(0)">
+        <strong>Q4_M&amp;A_TermSheet.pdf</strong>
+        <small>SHA-256: 8f12c9a0... · 42 pages</small>
+      </button>
+      <button class="doc-btn" onclick="pickDoc(1)">
+        <strong>SeriesA_CapTable_Audit.xlsx</strong>
+        <small>SHA-256: 4b70e19d... · 6 sheets</small>
+      </button>
+      <button class="doc-btn" onclick="pickDoc(2)">
+        <strong>Firmware_Bus_Spec_v3.rs</strong>
+        <small>SHA-256: c319a81f... · 418 lines</small>
+      </button>
+      <div style="margin-top:auto;padding-top:12px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);">
+        Inference Route:
+        <select id="routeSel" onchange="renderDoc()" style="width:100%;margin-top:6px;padding:7px;background:#0b0f17;color:#fff;border:1px solid var(--border);border-radius:6px;">
+          <option value="ollama">Ollama Local (qwen2.5:14b — Air-Gapped)</option>
+          <option value="claude">Direct BYOK Anthropic (claude-sonnet-4)</option>
+        </select>
+      </div>
+    </aside>
+
+    <main class="stage">
+      <div class="card">
+        <span class="badge" id="docBadge">RUST READ-ONLY PARSER · ZERO CLOUD UPLOAD</span>
+        <h1 id="docTitle" style="font-size:22px;margin:10px 0 8px;">Extracted Clause Risk &amp; Redline Summary — Q4_M&amp;A_TermSheet.pdf</h1>
+        <p id="docSummary" style="color:var(--muted);font-size:14.5px;line-height:1.65;">Section 4.2 contains a 2.0x participating liquidation preference uncapped above $45M post-money. Local Rust parser cross-checked Schedule B against prior NVCA template in 140 ms.</p>
+      </div>
+      <div class="card">
+        <h2 style="font-size:15px;margin-bottom:8px;">Structured Action Items (Exportable to DOCX / CSV / SQLite)</h2>
+        <ul id="docBullets" style="padding-left:18px;color:#cbd5e1;font-size:14px;line-height:1.7;">
+          <li>Cap participating preference at 1.0x non-participating standard clause.</li>
+          <li>Carve out background pre-closing IP hashes recorded in local vault.</li>
+          <li>Verify board observer seat sunset upon Series B financing.</li>
+        </ul>
+      </div>
+    </main>
+
+    <aside class="inspector">
+      <div style="color:var(--muted);font-weight:700;">LIVE TAURI 2 IPC TELEMETRY</div>
+      <div class="log" id="ipcLog">[ipc] invoke("scan_local_vault") -&gt; OK (11.2ms)
+[fs] mode = READ_ONLY_MMAP
+[net] outbound_sockets = 0
+[llm] POST http://127.0.0.1:11434/api/generate
+[llm] model = "qwen2.5:14b" (41.8 tok/s Metal)</div>
+    </aside>
+  </div>
+
+  <div class="sticky-cta">
+    <div style="font-size:13.5px;">Want a custom <strong>Tauri 2 + Rust + Local AI</strong> macOS &amp; Windows desktop app built for your business in 48 hours?</div>
+    <div style="display:flex;gap:10px;align-items:center;">
+      <a href="/custom-tauri-desktop-app-development-48h.html" style="color:#93c5fd;font-size:13px;text-decoration:underline;">← Sprint Specs</a>
+      <a class="cta-btn" href="https://www.creem.io/product/prod_3EP4IaeqGK5Tavym5pYD87" target="_blank" rel="noopener">Order This $299 Desktop Kit →</a>
+    </div>
+  </div>
+
+  <script>
+    const DOCS = [
+      {
+        title: "Extracted Clause Risk & Redline Summary — Q4_M&A_TermSheet.pdf",
+        summary: "Section 4.2 contains a 2.0x participating liquidation preference uncapped above $45M post-money. Local Rust parser cross-checked Schedule B against prior NVCA template in 140 ms.",
+        bullets: ["Cap participating preference at 1.0x non-participating standard clause.", "Carve out background pre-closing IP hashes recorded in local vault.", "Verify board observer seat sunset upon Series B financing."],
+        file: "Q4_M&A_TermSheet.pdf"
+      },
+      {
+        title: "Option Pool Dilution & Waterfall Audit — SeriesA_CapTable_Audit.xlsx",
+        summary: "Pre-money option pool expansion from 8.5% to 15.0% shifts effective founder dilution by -4.12%. Rust calamine engine audited 6 sheets offline with $0.00 rounding variance.",
+        bullets: ["Move unallocated refresh pool post-money to save 3.4% founder equity.", "Reconcile SAFE pro-rata side letters #04 and #07 before closing.", "Export clean investor waterfall CSV & board PDF locally."],
+        file: "SeriesA_CapTable_Audit.xlsx"
+      },
+      {
+        title: "Patentable Mechanism Extraction — Firmware_Bus_Spec_v3.rs",
+        summary: "Identified lock-free DMA ring handoff reducing sensor bus p99 latency from 1.92 ms to 0.11 ms. Ready for 7-chapter DOCX invention disclosure export.",
+        bullets: ["Map monotonic register latch (lines 84–112) to Figure 1 numeral 102.", "Flag sub-zero thermal drift tolerance as [TBD] for lab confirmation.", "Export offline Draw.io block diagram + OOXML Word disclosure."],
+        file: "Firmware_Bus_Spec_v3.rs"
+      }
+    ];
+    let cur = 0;
+    function pickDoc(i) {
+      cur = i;
+      document.querySelectorAll('.doc-btn').forEach((b, idx) => b.classList.toggle('active', idx === i));
+      renderDoc();
+    }
+    function renderDoc() {
+      const d = DOCS[cur];
+      const route = document.getElementById('routeSel').value;
+      document.getElementById('docTitle').textContent = d.title;
+      document.getElementById('docSummary').textContent = d.summary;
+      document.getElementById('docBullets').innerHTML = d.bullets.map(x => `<li>${x}</li>`).join('');
+      document.getElementById('ipcLog').textContent =
+        `[ipc] invoke("parse_file", "${d.file}") -> OK (9.4ms)\n` +
+        `[fs] sha256_verified = true (read-only)\n` +
+        (route === 'ollama'
+          ? `[net] external_egress = 0 bytes\n[llm] POST http://127.0.0.1:11434/api/generate\n[llm] qwen2.5:14b -> 43.2 tok/s (Apple Metal)`
+          : `[net] direct_tls = api.anthropic.com (0 relay)\n[llm] claude-sonnet-4 -> streaming complete`);
+    }
+  </script>
+  <script data-meloza-analytics="studio">(function(){try{if(location.protocol!=='https:'||navigator.webdriver||/bot|crawl|spider|slurp|headless|lighthouse|pagespeed|gtmetrix|pingdom|curl|wget|python/i.test(navigator.userAgent||''))return;var s='studio',d=new Date(Date.now()+288e5).toISOString().slice(0,10).replace(/-/g,'_'),b='https://abacus.jasoncameron.dev/hit/meloza_analytics_9f4c2e8a/';fetch(b+'pv_'+s+'_'+d,{mode:'cors',keepalive:true}).catch(function(){});fetch(b+'tot_'+s,{mode:'cors',keepalive:true}).catch(function(){});var k='_mz_uv_'+s+'_'+d;if(!localStorage.getItem(k)){localStorage.setItem(k,'1');fetch(b+'uv_'+s+'_'+d,{mode:'cors',keepalive:true}).catch(function(){});}}catch(e){}})();</script>
+</body>
+</html>
