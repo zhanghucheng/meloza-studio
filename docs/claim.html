@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instant Encrypted Download — Meloza Visuals &amp; Studio</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", sans-serif; background: #090b10; color: #f3f6fc; margin: 0; padding: 52px 20px; }
+    .card { max-width: 640px; margin: 0 auto; background: #111622; border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 32px; }
+    .badge { display: inline-block; background: rgba(16,185,129,0.16); color: #34d399; padding: 5px 12px; border-radius: 99px; font-size: 12px; font-weight: 700; margin-bottom: 14px; }
+    h1 { margin: 0 0 12px; font-size: 26px; }
+    p { color: #94a3b8; line-height: 1.6; font-size: 14.5px; }
+    .status { margin-top: 18px; padding: 14px 16px; border-radius: 10px; font-weight: 600; font-size: 14px; background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.3); color: #34d399; }
+    .status.warn { background: rgba(245,158,11,0.14); border-color: rgba(245,158,11,0.35); color: #fbbf24; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 11px 18px; border-radius: 10px; border: 0; font-weight: 700; font-size: 14px; cursor: pointer; text-decoration: none; }
+    .btn-pri { background: linear-gradient(135deg, #2563eb, #3b82f6); color: #fff; }
+    .btn-ghost { background: #182032; color: #fff; border: 1px solid rgba(255,255,255,0.12); }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="badge">✓ Creem Checkout Verified · AES-256-GCM Instant Delivery</span>
+    <h1>Your Full-Resolution Digital Vault Is Ready</h1>
+    <p>Your browser is decrypting your complete 4K &amp; 300 DPI master ZIP archive privately right now. Download starts automatically once decryption completes.</p>
+    <div id="claim-status" class="status">Decrypting your encrypted master archive...</div>
+    <div id="claim-actions" style="display:none;margin-top:18px;gap:10px;flex-wrap:wrap;">
+      <button id="btn-redownload" class="btn btn-pri">Download Master ZIP Again</button>
+      <a class="btn btn-ghost" href="/visuals/">Back to Visuals Gallery →</a>
+    </div>
+    <p style="margin-top:22px;font-size:12.5px;">Lost your download or need an invoice copy? Email <a href="mailto:support@meloza.app" style="color:#60a5fa;">support@meloza.app</a>.</p>
+  </div>
+  <script>
+  (async () => {
+    const statusEl = document.getElementById("claim-status");
+    const actionsEl = document.getElementById("claim-actions");
+    const btnEl = document.getElementById("btn-redownload");
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const f = params.get("f");
+      const k = params.get("k");
+      const outName = params.get("n") || "Meloza-Visuals-Vol1.zip";
+      if (!f || !k) {
+        statusEl.className = "status warn";
+        statusEl.textContent = "Missing download key. Please open the redirect URL directly after Creem checkout.";
+        return;
+      }
+      window.history.replaceState(null, "", window.location.pathname);
+
+      const pad = "=".repeat((4 - (k.length % 4)) % 4);
+      const b64 = (k + pad).replace(/-/g, "+").replace(/_/g, "/");
+      const rawKey = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+
+      const resp = await fetch("./downloads/" + encodeURIComponent(f));
+      if (!resp.ok) throw new Error("Encrypted package fetch failed (" + resp.status + ")");
+      const buf = new Uint8Array(await resp.arrayBuffer());
+      const iv = buf.slice(0, 12);
+      const data = buf.slice(12);
+      const cryptoKey = await crypto.subtle.importKey("raw", rawKey, { name: "AES-GCM" }, false, ["decrypt"]);
+      const decrypted = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, cryptoKey, data);
+      const blobUrl = URL.createObjectURL(new Blob([decrypted], { type: "application/zip" }));
+
+      const trigger = () => {
+        const a = document.createElement("a");
+        a.href = blobUrl;
+        a.download = outName;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      };
+      trigger();
+      statusEl.textContent = "✓ Decrypted & download started: " + outName;
+      actionsEl.style.display = "flex";
+      btnEl.onclick = trigger;
+    } catch (err) {
+      statusEl.className = "status warn";
+      statusEl.textContent = "Decryption error: " + (err && err.message ? err.message : String(err));
+    }
+  })();
+  </script>
+  <script data-meloza-analytics="studio">(function(){try{if(location.protocol!=='https:'||navigator.webdriver||/bot|crawl|spider|slurp|headless|lighthouse|pagespeed|gtmetrix|pingdom|curl|wget|python/i.test(navigator.userAgent||''))return;var s='studio',d=new Date(Date.now()+288e5).toISOString().slice(0,10).replace(/-/g,'_'),b='https://abacus.jasoncameron.dev/hit/meloza_analytics_9f4c2e8a/';fetch(b+'pv_'+s+'_'+d,{mode:'cors',keepalive:true}).catch(function(){});fetch(b+'tot_'+s,{mode:'cors',keepalive:true}).catch(function(){});var k='_mz_uv_'+s+'_'+d;if(!localStorage.getItem(k)){localStorage.setItem(k,'1');fetch(b+'uv_'+s+'_'+d,{mode:'cors',keepalive:true}).catch(function(){});}}catch(e){}})();</script>
+</body>
+</html>

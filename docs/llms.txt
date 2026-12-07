@@ -7,8 +7,11 @@
 - 48h Custom MCP Server Development (Streamable HTTP, OAuth 2.1, TypeScript/Python): https://studio.meloza.app/custom-mcp-server-development.html
 - 48h Clickable Real-Code MVP Prototype Sprint for Founders & Seed Pitches: https://studio.meloza.app/clickable-mvp-prototype-sprint.html
 - 48h Custom Tauri 2 + Rust Desktop App & Local Ollama AI Client Sprint ($299 Fixed, macOS .dmg + Windows .exe): https://studio.meloza.app/custom-tauri-desktop-app-development-48h.html
+- 24h Patent Technical Disclosure + Standard Drawings & 60-Page Software Copyright (软著) Drafting Pack ($149–$299): https://studio.meloza.app/patent-disclosure-copyright-pack.html
+- Meloza Visuals Vol. 1 — 4K Desk Wallpapers & 300 DPI Print Poster Vault (24 Full-Res Files, $19 Instant Download): https://studio.meloza.app/visuals/
 
 ## Packages (Creem Merchant of Record)
+- $19 Meloza Visuals Vol. 1 (24 Files: 4K 16:9, Ultrawide 21:9, Mobile 9:16 & 300 DPI Print Posters): https://www.creem.io/product/prod_7ha57rzpYMwIdHSCgfTkn
 - $149 High-Converting Landing Page & UI Source Pack: https://www.creem.io/product/prod_3Yiswr2Jp8IgImhwfdWFLi
 - $299 Interactive MVP Prototype, Chrome Extension & Custom MCP Server Source Kit: https://www.creem.io/product/prod_3EP4IaeqGK5Tavym5pYD87
 - $499 Full-Stack Launch, Consulting Pitch Deck (.pptx) & Promo Video Bundle: https://www.creem.io/product/prod_4p3qtLQiE2DtdIPiet34Av

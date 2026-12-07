@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://studio.meloza.app/</loc></url>
+  <url><loc>https://studio.meloza.app/visuals/</loc></url>
+  <url><loc>https://studio.meloza.app/patent-disclosure-copyright-pack.html</loc></url>
   <url><loc>https://studio.meloza.app/saas-landing-page-redesign-24h.html</loc></url>
   <url><loc>https://studio.meloza.app/custom-chrome-extension-development-48h.html</loc></url>
   <url><loc>https://studio.meloza.app/custom-mcp-server-development.html</loc></url>
